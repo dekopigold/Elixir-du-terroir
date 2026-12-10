@@ -144,6 +144,23 @@
     barre.classList.add('visible');
   }
 
+  /* ── Menu (téléphone) et ombre de la barre flottante, comme sur index.html ── */
+  const nav = document.getElementById('nav');
+  const toggle = document.querySelector('.nav-toggle');
+  const reglerMenu = (ouvert) => {
+    nav.classList.toggle('open', ouvert);
+    toggle.setAttribute('aria-expanded', String(ouvert));
+    toggle.setAttribute('aria-label', ouvert ? 'Fermer le menu' : 'Ouvrir le menu');
+  };
+  toggle.addEventListener('click', () => reglerMenu(!nav.classList.contains('open')));
+  nav.addEventListener('click', (e) => { if (e.target.closest('a')) reglerMenu(false); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && nav.classList.contains('open')) { reglerMenu(false); toggle.focus(); } });
+  document.addEventListener('pointerdown', (e) => { if (nav.classList.contains('open') && !e.target.closest('#nav, .nav-toggle')) reglerMenu(false); });
+  const entete = document.querySelector('.site-header');
+  const marquer = () => entete.classList.toggle('scrolled', scrollY > 4);
+  addEventListener('scroll', marquer, { passive: true });
+  marquer();
+
   document.getElementById('annee').textContent = new Date().getFullYear();
 
   /* ── Annonce de la foire : retirée le 14 décembre 2026, comme sur index.html ── */

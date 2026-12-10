@@ -4,7 +4,7 @@
 .btn-lg { min-height: 56px; padding: 0 28px; font-size: 1rem; }
 
 /* ── 1. Promesse : texte sur vert, photo à droite ── */
-.v-hero { background: var(--vert); color: var(--vert-clair); padding: 48px 0 56px; }
+.v-hero { background: var(--vert); color: var(--vert-clair); padding: calc(var(--entete) + 40px) 0 56px; }
 .v-hero-grid { display: grid; gap: 40px; align-items: center; }
 .v-hero .eyebrow { color: #F2C2C9; }
 .v-hero h1 { font-size: clamp(2rem, 7vw, 3.25rem); font-weight: 600; line-height: 1.08; letter-spacing: -.025em; color: var(--blanc); margin-bottom: 16px; }
@@ -21,7 +21,7 @@
 .v-hero-visual img { width: min(100%, 520px); height: auto; aspect-ratio: 1; object-fit: cover; margin-inline: auto; border-radius: 20px; box-shadow: var(--ombre); }
 @media (max-width: 479px) { .v-rassure { grid-template-columns: 1fr; } }
 @media (min-width: 900px) {
-  .v-hero { padding: 72px 0 88px; }
+  .v-hero { padding: calc(var(--entete) + 64px) 0 88px; }
   .v-hero-grid { grid-template-columns: 1.1fr .9fr; gap: 56px; }
 }
 
@@ -106,8 +106,6 @@
 @media (prefers-reduced-motion: reduce) { .v-barre { transition: none; } }
 
 /* ── Panier ── */
-.v-entete-actions { display: flex; align-items: center; gap: 8px; }
-@media (max-width: 559px) { .v-cacher-mobile { display: none; } }
 .v-ouvrir-panier { position: relative; }
 .v-compte {
   display: inline-grid; place-items: center; min-width: 22px; height: 22px; padding: 0 6px; margin-left: 2px;
