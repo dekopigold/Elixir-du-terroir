@@ -18,10 +18,12 @@ const SITE = {
 /* « image » : photo du produit, découpée dans les visuels Facebook et TikTok de la marque (à remplacer par de vraies photos produit).
    Les descriptions reprennent les étiquettes et les publications de la marque.
    Sans image, le site dessine une bouteille à partir de « visuel ».
-   « nomAConfirmer » : true ajoute la mention « nom à confirmer ». */
+   « nomAConfirmer » : true ajoute la mention « nom à confirmer ».
+   « accueil » : false retire le produit de la page d'accueil (il reste sur la page de vente vente.html). */
 const PRODUITS = [
   {
     nom: 'Le Fruit Désir',
+    accueil: false,   // retiré de l'accueil le 10/12/2026 à la demande de Pierre, reste sur vente.html
     format: 'Bouteille, prête à boire',
     categorie: 'Bien-être féminin',
     texte: "Préparation traditionnelle à base de plantes, proposée comme accompagnement bien-être. Ce n'est pas un médicament et aucun résultat n'est garanti. Mode d'emploi et précautions expliqués sur WhatsApp.",
@@ -49,6 +51,7 @@ const PRODUITS = [
   },
   {
     nom: 'Mélange Spécial',
+    accueil: false,   // retiré de l'accueil le 10/12/2026 à la demande de Pierre, reste sur vente.html
     format: 'Écorces et racines, avec alcool',
     categorie: 'Préparation maison',
     texte: "Préparé à Lomé avec des écorces et des racines. Contient de l'alcool : déconseillé aux enfants, aux femmes enceintes, aux conducteurs et aux personnes sous traitement. Mode d'emploi indiqué sur l'étiquette.",
