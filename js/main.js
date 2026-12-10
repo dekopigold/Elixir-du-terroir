@@ -75,8 +75,11 @@ const vignette = (id, titre, vues) => `
   </button>`;
 
 /* ── Produits ── */
-document.getElementById('produits-liste').innerHTML = PRODUITS.map((p) => `
-  <article class="product reveal">
+/* Menu déroulant « Produits » (ordinateur) : un lien par produit */
+const menuProduits = document.getElementById('menu-produits');
+if (menuProduits) menuProduits.innerHTML = PRODUITS.map((p, i) => `<li><a href="#produit-${i + 1}">${echapper(p.nom)}</a></li>`).join('');
+document.getElementById('produits-liste').innerHTML = PRODUITS.map((p, i) => `
+  <article class="product reveal" id="produit-${i + 1}">
     <div class="product-visual${p.image ? ' photo' : ''}"${p.image ? ` style="--img:url('${new URL(p.image, document.baseURI).href}')"` : ''}>${p.image
       ? `<img src="${p.image}" alt="${echapper(p.nom)}" loading="lazy" decoding="async">`
       : bouteille(p.visuel)}</div>

@@ -30,7 +30,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=16">
+<link rel="stylesheet" href="css/animations-pme.css?v=1">
+<link rel="stylesheet" href="css/style.css?v=17">
 <!-- Données structurées pour Google : la boutique, le site et la FAQ (à garder en accord avec la page) -->
 <script type="application/ld+json">
 {
@@ -112,7 +113,11 @@
       <img src="img/logo-vert.png" alt="Élixir du Terroir" width="356" height="128">
     </a>
     <nav class="nav" id="nav" aria-label="Navigation principale">
-      <a href="#produits">Produits</a>
+      <div class="ap-deroule">
+        <a href="#produits">Produits</a>
+        <button class="ap-deroule-btn" type="button" aria-expanded="false" aria-controls="menu-produits" aria-label="Liste des produits"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4"/></svg></button>
+        <ul class="ap-deroule-menu" id="menu-produits"></ul>
+      </div>
       <a href="#plantes">Plantes &amp; astuces</a>
       <a href="#source">À la source</a>
       <a href="#boutique">Boutique</a>
@@ -423,9 +428,10 @@
 </dialog>
 
 <script src="js/data.js?v=4"></script>
-<script src="js/main.js?v=7"></script>
+<script src="js/main.js?v=8"></script>
 <script src="vendor/gsap.min.js"></script>
 <script src="vendor/ScrollTrigger.min.js"></script>
 <script src="js/anim.js?v=4"></script>
+<script src="js/animations-pme.js?v=1" data-cartes=".product, .plant, .episode, .post" data-boutons=".btn, .wa-float" data-entete=".site-header" data-wa=".wa-float" data-bureau="(min-width: 980px)" data-sans="apparition collant doux appui"></script>
 </body>
 </html>
