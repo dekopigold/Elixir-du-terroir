@@ -27,7 +27,7 @@
   /* ── Préparations ── */
   const liste = document.getElementById('vente-produits');
   liste.innerHTML = PRODUITS.map((p, i) => `
-    <article class="product" data-produit="${i}">
+    <article class="product" id="vente-produit-${i + 1}" data-produit="${i}">
       ${p.image ? `<div class="product-visual photo" style="--img:url('${new URL(p.image, document.baseURI).href}')">
         <img src="${p.image}" alt="${echapper(p.nom)}" loading="lazy" decoding="async"></div>` : ''}
       <div class="product-body">

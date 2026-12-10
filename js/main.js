@@ -88,10 +88,9 @@ document.getElementById('produits-liste').innerHTML = PRODUITS_ACCUEIL.map((p, i
       <span class="chip" data-cat="${echapper(p.categorie)}">${echapper(p.categorie)}</span>
       <h3>${echapper(p.nom)}${p.nomAConfirmer ? ' <span class="tbc">nom à confirmer</span>' : ''}</h3>
       <p class="format">${echapper(p.format)}</p>
-      <p>${echapper(p.texte)}</p>
       <div class="product-foot">
-        <span class="price">${p.prix ? echapper(p.prix) : 'Prix sur WhatsApp'}</span>
-        <a class="btn btn-wa btn-sm" href="${waLien(`Bonjour Élixir du Terroir, je voudrais des informations sur « ${p.nom} ».`)}">${ICONE('i-wa')}Commander</a>
+        ${p.prix ? `<span class="price">${echapper(p.prix)}</span>` : ''}
+        <a class="btn btn-bordeaux btn-sm" href="vente.html#vente-produit-${PRODUITS.indexOf(p) + 1}">Passer une commande</a>
       </div>
     </div>
   </article>`).join('');
