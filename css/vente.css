@@ -1,0 +1,168 @@
+/* Page de vente (vente.html). S'appuie sur css/style.css : mêmes couleurs, boutons, cartes produits, étapes et FAQ.
+   Ici seulement ce qui est propre à la page : promesse, preuve, problème, atouts, offre, dernier appel, barre du bas. */
+
+.btn-lg { min-height: 56px; padding: 0 28px; font-size: 1rem; }
+
+/* ── 1. Promesse : texte sur vert, photo à droite ── */
+.v-hero { background: var(--vert); color: var(--vert-clair); padding: 48px 0 56px; }
+.v-hero-grid { display: grid; gap: 40px; align-items: center; }
+.v-hero .eyebrow { color: #F2C2C9; }
+.v-hero h1 { font-size: clamp(2rem, 7vw, 3.25rem); font-weight: 600; line-height: 1.08; letter-spacing: -.025em; color: var(--blanc); margin-bottom: 16px; }
+.v-hero h1 em { display: block; font-style: normal; font-weight: 500; color: #B9D3A8; }
+.v-hero-sub { max-width: 540px; font-size: 1.0625rem; line-height: 1.7; color: rgba(220, 232, 224, .9); }
+.v-hero .btn-wa { background: var(--creme); color: var(--vert); }
+.v-hero .btn-wa svg { color: var(--wa); }
+.v-hero .btn-wa:hover { background: #fff; }
+.v-hero .btn-ghost { border-color: rgba(253, 250, 244, .55); color: var(--blanc); }
+.v-hero .btn-ghost:hover { background: var(--blanc); border-color: var(--blanc); color: var(--vert); }
+.v-rassure { display: grid; grid-template-columns: repeat(2, minmax(0, max-content)); gap: 8px 24px; list-style: none; margin-top: 28px; font-size: .9375rem; color: var(--blanc); }
+.v-rassure li { display: flex; align-items: center; gap: 8px; }
+.v-rassure svg { width: 20px; height: 20px; flex: none; color: #9CC488; }
+.v-hero-visual img { width: min(100%, 520px); height: auto; aspect-ratio: 1; object-fit: cover; margin-inline: auto; border-radius: 20px; box-shadow: var(--ombre); }
+@media (max-width: 479px) { .v-rassure { grid-template-columns: 1fr; } }
+@media (min-width: 900px) {
+  .v-hero { padding: 72px 0 88px; }
+  .v-hero-grid { grid-template-columns: 1.1fr .9fr; gap: 56px; }
+}
+
+/* ── 2. Preuve : chiffres sur bordeaux ── */
+.v-preuve { background: var(--bordeaux); color: var(--creme); padding: 28px 0; }
+.v-preuve ul { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px 24px; list-style: none; }
+.v-preuve strong { display: block; font-family: var(--titres); font-size: 1.5rem; font-weight: 500; line-height: 1.1; color: var(--blanc); font-variant-numeric: lining-nums tabular-nums; }
+.v-preuve span { font-size: .875rem; color: rgba(244, 236, 221, .85); }
+@media (min-width: 800px) { .v-preuve ul { grid-template-columns: repeat(4, 1fr); } .v-preuve strong { font-size: 1.75rem; } }
+
+/* ── 3. Problème ── */
+.v-deux { display: grid; gap: 8px 56px; align-items: start; }
+@media (min-width: 900px) { .v-deux { grid-template-columns: 1fr 1fr; } }
+.v-liste-pb { display: grid; gap: 12px; list-style: none; }
+.v-liste-pb li {
+  position: relative; padding: 16px 20px 16px 52px; border-radius: 12px;
+  background: var(--creme); color: var(--texte);
+}
+.v-liste-pb li::before {
+  content: '?'; position: absolute; left: 16px; top: 16px;
+  display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%;
+  background: var(--bordeaux); color: #fff; font-size: .8125rem; font-weight: 600;
+}
+
+/* ── 4. Atouts ── */
+.v-pourquoi { background: var(--creme); }
+.v-atouts { display: grid; gap: 16px; }
+@media (min-width: 640px) { .v-atouts { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 1040px) { .v-atouts { grid-template-columns: repeat(4, 1fr); gap: 20px; } }
+.v-atout { display: flex; flex-direction: column; gap: 12px; padding: 24px; border-radius: var(--rayon); background: var(--blanc); border: 1px solid var(--filet); }
+.v-atout p { font-size: .9375rem; color: var(--doux); }
+
+/* ── 5. Préparations : la grille de style.css, sans la mise en page à cinq cartes centrées de l'accueil ── */
+.page-vente .produits { background: var(--blanc); }
+
+/* ── 6. Offre : carte bordeaux ── */
+.v-offre { padding-top: 0; }
+.v-offre-carte {
+  display: grid; gap: 28px; align-items: center;
+  padding: 32px 24px; border-radius: var(--rayon); background: var(--bordeaux-fonce); color: rgba(253, 250, 244, .85);
+}
+.v-offre-carte h2 { color: #fff; margin-bottom: 16px; }
+.v-offre-carte .eyebrow { color: #F2C2C9; }
+.v-offre-carte p { max-width: 600px; }
+.v-offre-pack { margin-top: 16px; }
+.v-offre-pack strong { color: #fff; font-weight: 600; }
+.v-offre-carte .tbc { color: #F2C2C9; }
+.v-offre-cta { display: grid; gap: 8px; justify-items: start; }
+.v-offre-cta p { font-size: .875rem; color: rgba(253, 250, 244, .7); }
+.v-offre-cta .btn svg { color: var(--wa); }
+@media (min-width: 900px) {
+  .v-offre-carte { grid-template-columns: 1fr auto; gap: 48px; padding: 48px; }
+  .v-offre-cta { justify-items: center; text-align: center; }
+}
+
+/* ── 7. Étapes : fond crème sur la carte, la section reste blanche ── */
+.page-vente .etapes { padding-top: 0; }
+
+/* ── 8. Engagements ── */
+.v-engagements { background: var(--creme); }
+.v-infos { display: grid; gap: 12px; }
+@media (min-width: 800px) { .v-infos { grid-template-columns: repeat(2, 1fr); gap: 16px; } }
+
+/* ── 10. Dernier appel ── */
+.v-final { background: var(--vert); color: var(--vert-clair); text-align: center; }
+.v-final .wrap { display: grid; justify-items: center; gap: 16px; max-width: 720px; }
+.v-final h2 { color: #fff; }
+.v-final .btn svg { color: var(--wa); }
+.v-final-num { font-size: .875rem; color: rgba(220, 232, 224, .75); }
+
+/* ── Barre de commande collée en bas (téléphone), à la place du bouton rond de l'accueil ── */
+.v-barre {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 60;
+  padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
+  background: var(--blanc); border-top: 1px solid var(--filet);
+  transform: translateY(100%); transition: transform .3s var(--ease);
+}
+.v-barre.visible { transform: none; }
+.v-barre .btn { width: 100%; }
+@media (min-width: 900px) { .v-barre { display: none; } }
+.v-barre .btn[hidden] { display: none; }
+@media (prefers-reduced-motion: reduce) { .v-barre { transition: none; } }
+
+/* ── Panier ── */
+.v-entete-actions { display: flex; align-items: center; gap: 8px; }
+@media (max-width: 559px) { .v-cacher-mobile { display: none; } }
+.v-ouvrir-panier { position: relative; }
+.v-compte {
+  display: inline-grid; place-items: center; min-width: 22px; height: 22px; padding: 0 6px; margin-left: 2px;
+  border-radius: 11px; background: var(--vert-clair); color: var(--vert); font-size: .75rem; font-weight: 600; font-variant-numeric: tabular-nums;
+}
+.v-ouvrir-panier.plein .v-compte { background: var(--bordeaux); color: #fff; }
+.v-ouvrir-panier.rebond { animation: rebond .4s var(--ease); }
+@keyframes rebond { 40% { transform: scale(1.08); } }
+@media (prefers-reduced-motion: reduce) { .v-ouvrir-panier.rebond { animation: none; } }
+
+/* Choix de la quantité (carte produit et panier) */
+.v-qte { display: inline-flex; align-items: center; gap: 4px; border: 1.5px solid rgba(31, 74, 67, .3); border-radius: var(--rayon-ctrl); padding: 2px; }
+.v-qte[hidden] { display: none; }
+.v-qte button {
+  width: 40px; height: 40px; border: 0; border-radius: 8px; background: var(--vert-clair); color: var(--vert);
+  font-size: 1.25rem; line-height: 1; cursor: pointer;
+}
+.v-qte button:hover { background: var(--vert); color: #fff; }
+.v-qte span, .v-qte > b { min-width: 28px; padding: 0 6px; text-align: center; font-size: .875rem; color: var(--terre); font-variant-numeric: tabular-nums; }
+.v-qte span b { font-weight: 600; }
+
+.v-panier {
+  width: min(100% - 24px, 480px); max-height: calc(100dvh - 24px); margin: auto; padding: 0;
+  border: 0; border-radius: var(--rayon); background: var(--blanc); color: var(--texte);
+  display: none; flex-direction: column;
+}
+.v-panier[open] { display: flex; }
+.v-panier::backdrop { background: rgba(20, 12, 6, .6); }
+.v-panier-tete { display: flex; align-items: center; justify-content: space-between; padding: 16px 16px 12px 24px; border-bottom: 1px solid var(--filet); }
+.v-panier-tete h2 { font-size: 1.375rem; }
+.v-panier-tete .modal-close { background: var(--creme); color: var(--terre); }
+.v-panier-tete .modal-close:hover { background: var(--sable); }
+.v-panier-corps { display: grid; gap: 12px; padding: 16px 24px; overflow-y: auto; }
+.v-panier-vide { color: var(--doux); padding: 16px 0; }
+.v-panier-liste { display: grid; gap: 10px; list-style: none; }
+.v-panier-liste li { display: grid; grid-template-columns: 56px minmax(0, 1fr) auto; align-items: center; gap: 12px; padding: 8px; border-radius: 12px; background: var(--creme); }
+.v-panier-liste img, .v-sans-img { width: 56px; height: 56px; border-radius: 8px; object-fit: cover; object-position: 50% 30%; background: var(--vitrine); }
+.v-panier-info strong { display: block; font-weight: 600; color: var(--terre); line-height: 1.3; }
+.v-panier-info small { font-size: .8125rem; color: var(--doux); }
+.v-panier-liste .v-qte button { width: 36px; height: 36px; }
+.v-panier-total { display: flex; justify-content: space-between; gap: 12px; padding: 12px 0; border-top: 1px solid var(--filet); }
+.v-panier-total[hidden] { display: none; }
+.v-panier-total strong { color: var(--terre); font-weight: 600; text-align: right; }
+.v-panier-champ { font-size: .875rem; font-weight: 500; color: var(--terre); }
+.v-panier-champ small { font-weight: 400; color: var(--doux); }
+.v-panier-input { width: 100%; min-height: 48px; padding: 0 14px; border: 1.5px solid rgba(46, 29, 18, .2); border-radius: var(--rayon-ctrl); font: inherit; font-size: 1rem; background: #fff; color: var(--texte); margin-top: -6px; }
+.v-panier-input:focus { outline: 3px solid var(--feuille); outline-offset: 1px; border-color: var(--vert); }
+.v-panier-note { font-size: .8125rem; color: var(--doux); }
+.v-panier-pied { display: grid; justify-items: center; gap: 4px; padding: 16px 24px 20px; border-top: 1px solid var(--filet); }
+.v-panier-pied .btn { width: 100%; }
+.v-panier-pied .btn[aria-disabled="true"] { opacity: .45; pointer-events: none; }
+.v-panier-pied .btn-lien[hidden] { display: none; }
+@media (max-width: 559px) {
+  .v-panier { width: 100%; max-width: none; max-height: 92dvh; margin: auto 0 0; border-radius: var(--rayon) var(--rayon) 0 0; }
+  .v-panier-pied { padding-bottom: calc(20px + env(safe-area-inset-bottom)); }
+}
+.product-foot [hidden] { display: none; }
+.v-panier-info small { display: block; line-height: 1.4; margin-top: 2px; }
