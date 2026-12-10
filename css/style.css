@@ -622,3 +622,8 @@ section { padding: 72px 0; }
   .site-header { border-bottom-color: rgba(46, 29, 18, .5); }
   .btn-ghost, .filter { border-color: var(--vert); }
 }
+
+/* Animations (css/animations-pme.css) : couleurs d'Élixir du Terroir */
+:root { --ap-accent: #2C6357; --ap-fond: #1F4A43; --ap-texte: #F6EFE2; --ap-halo: rgba(127, 163, 107, .16); }
+.ap-bureau .nav .ap-deroule-menu a { color: var(--texte); }
+.ap-bureau .nav .ap-deroule-menu a:hover { color: var(--vert); }
