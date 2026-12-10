@@ -8,7 +8,7 @@
 .v-hero-grid { display: grid; gap: 40px; align-items: center; }
 .v-hero .eyebrow { color: #F2C2C9; }
 .v-hero h1 { font-size: clamp(2rem, 7vw, 3.25rem); font-weight: 600; line-height: 1.08; letter-spacing: -.025em; color: var(--blanc); margin-bottom: 16px; }
-.v-hero h1 em { display: block; font-style: normal; font-weight: 500; color: #B9D3A8; }
+.v-hero h1 em { display: block; font-style: normal; font-weight: 500; color: var(--peche); }
 .v-hero-sub { max-width: 540px; font-size: 1.0625rem; line-height: 1.7; color: rgba(220, 232, 224, .9); }
 .v-hero .btn-wa { background: var(--creme); color: var(--vert); }
 .v-hero .btn-wa svg { color: var(--wa); }
@@ -29,7 +29,7 @@
 .v-preuve { background: var(--bordeaux); color: var(--creme); padding: 28px 0; }
 .v-preuve ul { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px 24px; list-style: none; }
 .v-preuve strong { display: block; font-family: var(--titres); font-size: 1.5rem; font-weight: 500; line-height: 1.1; color: var(--blanc); font-variant-numeric: lining-nums tabular-nums; }
-.v-preuve span { font-size: .875rem; color: rgba(244, 236, 221, .85); }
+.v-preuve span { font-size: .875rem; color: rgba(245, 218, 191, .9); }
 @media (min-width: 800px) { .v-preuve ul { grid-template-columns: repeat(4, 1fr); } .v-preuve strong { font-size: 1.75rem; } }
 
 /* ── 3. Problème ── */
