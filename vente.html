@@ -27,7 +27,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css?v=17">
-<link rel="stylesheet" href="css/vente.css?v=1">
+<link rel="stylesheet" href="css/vente.css?v=2">
 </head>
 <body class="page-vente">
 <a class="skip" href="#main">Aller au contenu</a>
@@ -35,6 +35,7 @@
 <!-- Icônes réutilisées (les mêmes que index.html) -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="i-wa" viewBox="0 0 24 24"><path d="M12 2.2a9.8 9.8 0 0 0-8.4 14.8L2.3 21.7l4.8-1.3A9.8 9.8 0 1 0 12 2.2zm0 1.8a8 8 0 1 1-4.2 14.8l-.3-.2-2.8.8.8-2.7-.2-.3A8 8 0 0 1 12 4z" fill="currentColor"/><path d="M8.6 7.3c.2-.4.4-.4.7-.4h.5c.2 0 .4 0 .6.4l.8 1.9c.1.2 0 .4-.1.6l-.5.7c-.1.1-.2.3 0 .5.7 1.3 1.8 2.3 3.1 3 .2.1.4.1.5-.1l.8-.9c.2-.2.3-.2.5-.1l1.8.9c.3.1.4.2.4.4 0 .6-.2 1.2-.7 1.6-.6.5-1.4.6-2.1.4-2.9-.8-5.2-3-6.2-5.8-.3-.9-.2-1.8.2-2.4z" fill="currentColor"/></symbol>
+  <symbol id="i-panier" viewBox="0 0 24 24"><path d="M3 4h2.5l2.2 11h10.6l2-8H7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="9.5" cy="19" r="1.5" fill="currentColor"/><circle cx="17" cy="19" r="1.5" fill="currentColor"/></symbol>
   <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="9.5" r="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
   <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5.5h16v10H9l-5 4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M8 9.5h8M8 12.5h5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
@@ -55,9 +56,14 @@
     <a class="logo" href="./" aria-label="Élixir du Terroir, aller au site">
       <img src="img/logo-vert.png" alt="Élixir du Terroir" width="356" height="128">
     </a>
-    <a class="btn btn-wa btn-sm" data-wa="Bonjour Élixir du Terroir, je viens de votre page de commande et j'aimerais commander." href="https://wa.me/22896376439">
-      <svg aria-hidden="true"><use href="#i-wa"/></svg>Commander
-    </a>
+    <div class="v-entete-actions">
+      <a class="btn btn-wa btn-sm v-cacher-mobile" data-wa="Bonjour Élixir du Terroir, je viens de votre page de commande et j'aimerais commander." href="https://wa.me/22896376439">
+        <svg aria-hidden="true"><use href="#i-wa"/></svg>WhatsApp
+      </a>
+      <button class="btn btn-ghost btn-sm v-ouvrir-panier" type="button" aria-haspopup="dialog" aria-controls="panier">
+        <svg aria-hidden="true"><use href="#i-panier"/></svg>Panier<span class="v-compte" data-compte>0</span>
+      </button>
+    </div>
   </div>
 </header>
 
@@ -154,7 +160,7 @@
       <div class="section-head">
         <p class="eyebrow">Nos préparations</p>
         <h2>Choisissez, on vous conseille</h2>
-        <p>Touchez « Commander » : WhatsApp s'ouvre avec un message déjà écrit. Vous recevez le prix, le mode d'emploi et le délai de livraison.</p>
+        <p>Ajoutez au panier les préparations qui vous intéressent, puis touchez « Commander » : WhatsApp s'ouvre avec la liste déjà écrite. Vous recevez le prix, le mode d'emploi et le délai de livraison.</p>
       </div>
       <div class="product-grid" id="vente-produits"></div>
     </div>
@@ -301,12 +307,37 @@
 
 <!-- Barre de commande collée en bas, sur téléphone -->
 <div class="v-barre">
-  <a class="btn btn-wa" data-wa="Bonjour Élixir du Terroir, je viens de votre page de commande et j'aimerais commander." href="https://wa.me/22896376439">
+  <a class="btn btn-wa" data-wa="Bonjour Élixir du Terroir, je viens de votre page de commande et j'aimerais commander." href="https://wa.me/22896376439" data-barre-wa>
     <svg aria-hidden="true"><use href="#i-wa"/></svg>Commander sur WhatsApp
   </a>
+  <button class="btn btn-wa v-ouvrir-panier" type="button" aria-haspopup="dialog" aria-controls="panier" data-barre-panier hidden>
+    <svg aria-hidden="true"><use href="#i-panier"/></svg>Voir mon panier · <span data-compte>0</span> article(s)
+  </button>
 </div>
 
+<!-- Panier : construit par js/vente.js, gardé dans le navigateur du client -->
+<dialog class="v-panier" id="panier" aria-labelledby="panier-titre">
+  <div class="v-panier-tete">
+    <h2 id="panier-titre">Votre panier</h2>
+    <button class="modal-close" type="button" data-fermer aria-label="Fermer le panier">×</button>
+  </div>
+  <div class="v-panier-corps">
+    <p class="v-panier-vide" data-vide>Votre panier est vide. Choisissez une préparation avec « Ajouter au panier ».</p>
+    <ul class="v-panier-liste" data-liste></ul>
+    <div class="v-panier-total" data-total hidden></div>
+    <label class="v-panier-champ" for="panier-ville">Ville ou quartier de livraison <small>(facultatif)</small></label>
+    <input class="v-panier-input" id="panier-ville" type="text" autocomplete="address-level2" placeholder="Ex. Adidogomé, Lomé">
+    <p class="v-panier-note">Le prix, le tarif de livraison et les précautions vous sont confirmés sur WhatsApp avant de payer (Yas, Flooz ou espèces).</p>
+  </div>
+  <div class="v-panier-pied">
+    <a class="btn btn-wa btn-lg" href="https://wa.me/22896376439" data-envoyer aria-disabled="true">
+      <svg aria-hidden="true"><use href="#i-wa"/></svg>Commander sur WhatsApp
+    </a>
+    <button class="btn-lien" type="button" data-vider>Vider le panier</button>
+  </div>
+</dialog>
+
 <script src="js/data.js?v=4"></script>
-<script src="js/vente.js?v=1"></script>
+<script src="js/vente.js?v=2"></script>
 </body>
 </html>
