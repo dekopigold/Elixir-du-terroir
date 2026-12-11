@@ -12,8 +12,8 @@
   --doux: #6A5849;
   --creme: #F5DABF;     /* 3e couleur de la charte : pêche clair (fonds de sections, boutons clairs, titres sur vert) */
   --peche: #F5DABF;
-  --rouge: #C8102E;      /* boutons « Commander sur WhatsApp » (texte blanc dessus : 5,9:1) */
-  --rouge-fonce: #9E0C24;
+  --rouge: #5A0E19;      /* boutons « Commander sur WhatsApp » : le bordeaux foncé du bandeau du haut (texte blanc : 14:1) */
+  --rouge-fonce: #8E1B2B; /* survol : un cran plus clair, pour qu'on voie le changement */
   --rouge-clair: #FF5A5F; /* texte rouge sur le vert sapin (3,3:1, réservé aux grands titres) */
   --sable: #EADDC6;
   --blanc: #FDFAF4;
@@ -668,3 +668,15 @@ section { padding: 72px 0; }
 .vers-vente .btn { min-height: 52px; }
 #produits-liste .product-foot .btn { flex: 1; }
 .hero h1, .hero h1 em { text-wrap: balance; }
+
+/* Boutons « Commander sur WhatsApp » qui clignotent : un halo rouge part du bouton toutes les 1,6 s et le bouton
+   s'éclaire un instant. Arrêté au survol et si la personne a demandé moins de mouvement. */
+@keyframes clignote {
+  0%   { box-shadow: 0 0 0 0 rgba(255, 90, 95, .75); background-color: var(--rouge); }
+  35%  { background-color: #A3162B; }
+  70%  { box-shadow: 0 0 0 16px rgba(255, 90, 95, 0); background-color: var(--rouge); }
+  100% { box-shadow: 0 0 0 0 rgba(255, 90, 95, 0); background-color: var(--rouge); }
+}
+.btn-clignote { animation: clignote 1.6s ease-out infinite; }
+.btn-clignote:hover, .btn-clignote:focus-visible { animation: none; }
+@media (prefers-reduced-motion: reduce) { .btn-clignote { animation: none; } }
