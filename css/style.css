@@ -665,3 +665,4 @@ section { padding: 72px 0; }
 .vers-vente p { color: var(--doux); }
 .vers-vente .btn { min-height: 52px; }
 #produits-liste .product-foot .btn { flex: 1; }
+.hero h1, .hero h1 em { text-wrap: balance; }
