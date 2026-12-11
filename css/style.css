@@ -181,6 +181,7 @@ section { padding: 72px 0; }
   .nav { display: flex; flex: 1; flex-direction: row; align-items: center; justify-content: center; gap: 22px; }
   /* Le dernier élément du menu (bouton d'action) part à droite */
   .nav > :first-child, .nav > .btn:last-child { margin-left: auto; }
+  .nav > :last-child:not(.btn) { margin-right: auto; } /* plus de bouton à droite dans le menu : les liens restent centrés */
   .nav a:not(.btn)::after {
     content: ''; position: absolute; left: 0; right: 0; bottom: -6px; height: 2px; border-radius: 2px;
     background: var(--bordeaux); transform: scaleX(0); transition: transform .2s var(--ease);
