@@ -12,6 +12,9 @@
   --doux: #6A5849;
   --creme: #F5DABF;     /* 3e couleur de la charte : pêche clair (fonds de sections, boutons clairs, titres sur vert) */
   --peche: #F5DABF;
+  --rouge: #C8102E;      /* boutons « Commander sur WhatsApp » (texte blanc dessus : 5,9:1) */
+  --rouge-fonce: #9E0C24;
+  --rouge-clair: #FF5A5F; /* texte rouge sur le vert sapin (3,3:1, réservé aux grands titres) */
   --sable: #EADDC6;
   --blanc: #FDFAF4;
   --bordeaux: #8E1B2B;
@@ -209,13 +212,12 @@ section { padding: 72px 0; }
 .hero-text { background: var(--vert); box-shadow: 0 0 0 100vmax var(--vert); clip-path: inset(0 -100vmax); }
 .hero-visual { background: var(--bordeaux); box-shadow: 0 0 0 100vmax var(--bordeaux); clip-path: inset(0 -100vmax); padding-bottom: 64px; }
 .hero h1 { font-size: clamp(2.25rem, 8vw, 3.5rem); font-weight: 600; line-height: 1.08; letter-spacing: -.025em; margin-bottom: 16px; color: var(--blanc); }
-.hero h1 em { display: block; font-style: normal; font-weight: 500; color: var(--peche); }
+.hero h1 em { display: block; font-style: normal; font-weight: 500; color: var(--rouge-clair); }
 .hero .eyebrow { color: #F2C2C9; }
 .hero-sub { max-width: 520px; font-size: 1.0625rem; line-height: 1.7; color: rgba(220, 232, 224, .9); }
 .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
-.hero .btn-wa { background: var(--creme); color: var(--vert); }
-.hero .btn-wa svg { color: var(--wa); }
-.hero .btn-wa:hover { background: #fff; }
+.hero .btn-wa { background: var(--rouge); color: #fff; }
+.hero .btn-wa:hover { background: var(--rouge-fonce); }
 .hero .btn-ghost { border-color: rgba(253, 250, 244, .55); color: var(--blanc); }
 .hero .btn-ghost:hover { background: var(--blanc); border-color: var(--blanc); color: var(--vert); }
 .hero-stats {

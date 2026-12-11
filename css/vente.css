@@ -10,9 +10,8 @@
 .v-hero h1 { font-size: clamp(2rem, 7vw, 3.25rem); font-weight: 600; line-height: 1.08; letter-spacing: -.025em; color: var(--blanc); margin-bottom: 16px; }
 .v-hero h1 em { display: block; font-style: normal; font-weight: 500; color: var(--peche); }
 .v-hero-sub { max-width: 540px; font-size: 1.0625rem; line-height: 1.7; color: rgba(220, 232, 224, .9); }
-.v-hero .btn-wa { background: var(--creme); color: var(--vert); }
-.v-hero .btn-wa svg { color: var(--wa); }
-.v-hero .btn-wa:hover { background: #fff; }
+.v-hero .btn-wa { background: var(--rouge); color: #fff; }
+.v-hero .btn-wa:hover { background: var(--rouge-fonce); }
 .v-hero .btn-ghost { border-color: rgba(253, 250, 244, .55); color: var(--blanc); }
 .v-hero .btn-ghost:hover { background: var(--blanc); border-color: var(--blanc); color: var(--vert); }
 .v-rassure { display: grid; grid-template-columns: repeat(2, minmax(0, max-content)); gap: 8px 24px; list-style: none; margin-top: 28px; font-size: .9375rem; color: var(--blanc); }
@@ -164,3 +163,8 @@
 }
 .product-foot [hidden] { display: none; }
 .v-panier-info small { display: block; line-height: 1.4; margin-top: 2px; }
+
+/* Tous les boutons « Commander sur WhatsApp » de la page en rouge, comme sur l'accueil */
+.v-final .btn, .v-barre .btn, .v-panier-pied .btn-wa { background: var(--rouge); color: #fff; }
+.v-final .btn svg { color: #fff; }
+.v-final .btn:hover, .v-barre .btn:hover, .v-panier-pied .btn-wa:hover { background: var(--rouge-fonce); }
