@@ -202,7 +202,9 @@ marquerDefilement();
   const bandeau = document.querySelector('.strip');
   const liste = bandeau && bandeau.querySelector('ul');
   if (!liste || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  const mentions = [...liste.children].map((li) => li.textContent.trim());
+  /* Chaque mention garde son icône (HTML écrit dans index.html, pas de contenu venu d'ailleurs). La foire disparaît après sa date de fin. */
+  const finFoire = new Date() >= new Date('2026-12-14T00:00:00');
+  const mentions = [...liste.children].filter((li) => !(finFoire && li.classList.contains('annonce-foire'))).map((li) => li.innerHTML.trim());
   const piste = document.createElement('div');
   piste.className = 'strip-piste';
   liste.replaceWith(piste);
@@ -215,7 +217,7 @@ marquerDefilement();
       const ul = document.createElement('ul');
       if (cache) ul.setAttribute('aria-hidden', 'true');
       ul.innerHTML = Array.from({ length: repetitions }, (_, r) =>
-        mentions.map((t) => `<li${r || cache ? ' aria-hidden="true"' : ''}>${echapper(t)}</li>`).join('')).join('');
+        mentions.map((t) => `<li${r || cache ? ' aria-hidden="true"' : ''}>${t}</li>`).join('')).join('');
       return ul;
     };
     let n = 1;

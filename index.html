@@ -31,7 +31,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/animations-pme.css?v=1">
-<link rel="stylesheet" href="css/style.css?v=24">
+<link rel="stylesheet" href="css/style.css?v=25">
 <!-- Données structurées pour Google : la boutique, le site et la FAQ (à garder en accord avec la page) -->
 <script type="application/ld+json">
 {
@@ -89,6 +89,9 @@
 <!-- Icônes réutilisées -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="i-wa" viewBox="0 0 24 24"><path d="M12 2.2a9.8 9.8 0 0 0-8.4 14.8L2.3 21.7l4.8-1.3A9.8 9.8 0 1 0 12 2.2zm0 1.8a8 8 0 1 1-4.2 14.8l-.3-.2-2.8.8.8-2.7-.2-.3A8 8 0 0 1 12 4z" fill="currentColor"/><path d="M8.6 7.3c.2-.4.4-.4.7-.4h.5c.2 0 .4 0 .6.4l.8 1.9c.1.2 0 .4-.1.6l-.5.7c-.1.1-.2.3 0 .5.7 1.3 1.8 2.3 3.1 3 .2.1.4.1.5-.1l.8-.9c.2-.2.3-.2.5-.1l1.8.9c.3.1.4.2.4.4 0 .6-.2 1.2-.7 1.6-.6.5-1.4.6-2.1.4-2.9-.8-5.2-3-6.2-5.8-.3-.9-.2-1.8.2-2.4z" fill="currentColor"/></symbol>
+  <symbol id="i-feuille" viewBox="0 0 24 24"><path d="M5 19c0-8 5-13 14-14-1 9-6 14-14 14z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M5 19c3-4 6-7 10-10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="i-agenda" viewBox="0 0 24 24"><rect x="4" y="5.5" width="16" height="14.5" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="12" cy="15" r="1.6" fill="currentColor"/></symbol>
+  <symbol id="i-boutique" viewBox="0 0 24 24"><path d="M4 9.5 5.5 4.5h13L20 9.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M4 9.5c0 1.4 1.1 2.5 2.7 2.5s2.6-1.1 2.6-2.5c0 1.4 1.1 2.5 2.7 2.5s2.7-1.1 2.7-2.5c0 1.4 1 2.5 2.6 2.5S20 10.9 20 9.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M5.5 12v8h13v-8M10 20v-4.5h4V20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
   <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></symbol>
   <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="9.5" r="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
   <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 7.5V12l3 2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
@@ -182,11 +185,11 @@
 
   <div class="strip">
     <ul class="wrap">
-      <li>Plantes du Togo</li>
-      <li>Conseil sur rendez-vous</li>
-      <li>Commande par WhatsApp</li>
-      <li>Boutique à Zanguéra, Lomé</li>
-      <li class="annonce-foire">Foire Togo 2000 · pavillon Mono</li>
+      <li><svg class="strip-ico" aria-hidden="true"><use href="#i-feuille"/></svg>Plantes du Togo</li>
+      <li><svg class="strip-ico" aria-hidden="true"><use href="#i-agenda"/></svg>Conseil sur rendez-vous</li>
+      <li><svg class="strip-ico" aria-hidden="true"><use href="#i-wa"/></svg>Commande par WhatsApp</li>
+      <li><svg class="strip-ico" aria-hidden="true"><use href="#i-boutique"/></svg>Boutique à Zanguéra, Lomé</li>
+      <li class="annonce-foire"><svg class="strip-ico" aria-hidden="true"><use href="#i-pin"/></svg>Foire Togo 2000 · pavillon Mono</li>
     </ul>
   </div>
 
@@ -440,7 +443,7 @@
 </dialog>
 
 <script src="js/data.js?v=5"></script>
-<script src="js/main.js?v=10"></script>
+<script src="js/main.js?v=11"></script>
 <script src="vendor/gsap.min.js"></script>
 <script src="vendor/ScrollTrigger.min.js"></script>
 <script src="js/anim.js?v=4"></script>
