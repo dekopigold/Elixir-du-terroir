@@ -283,6 +283,9 @@ section { padding: 72px 0; }
 }
 .strip li { display: flex; align-items: center; gap: 8px; }
 .strip li::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: #9CC488; }
+/* Icône de chaque mention (à la place du point) */
+.strip li:has(.strip-ico)::before { display: none; }
+.strip-ico { width: 20px; height: 20px; flex: none; color: var(--peche); }
 /* Bandeau défilant : js/main.js ajoute la classe « defile » et répète les mentions. Sans JavaScript, ou si la
    personne demande moins de mouvement, le bandeau reste fixe et centré comme au-dessus. */
 .strip.defile { overflow: hidden; }
