@@ -683,3 +683,19 @@ section { padding: 72px 0; }
 .btn-clignote { animation: clignote 1.6s ease-out infinite; }
 .btn-clignote:hover, .btn-clignote:focus-visible { animation: none; }
 @media (prefers-reduced-motion: reduce) { .btn-clignote { animation: none; } }
+
+/* Icône du panier dans la barre de menu (accueil et page de vente), avec le nombre d'articles */
+.btn-panier {
+  position: relative; display: grid; place-items: center; width: 44px; height: 44px; flex: none;
+  border: 1.5px solid rgba(31, 74, 67, .3); border-radius: 12px; background: transparent; color: var(--vert);
+  cursor: pointer; text-decoration: none; transition: background-color .18s var(--ease), color .18s var(--ease);
+}
+.btn-panier:hover { background: var(--vert); color: #fff; }
+.btn-panier svg { width: 22px; height: 22px; }
+.panier-badge {
+  position: absolute; top: -7px; right: -7px; display: grid; place-items: center;
+  min-width: 20px; height: 20px; padding: 0 5px; border-radius: 10px;
+  background: var(--vert-clair); color: var(--vert); font-size: .6875rem; font-weight: 600; font-variant-numeric: tabular-nums;
+  border: 2px solid var(--blanc);
+}
+.btn-panier.plein .panier-badge { background: var(--rouge); color: #fff; }

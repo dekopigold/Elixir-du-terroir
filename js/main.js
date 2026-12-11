@@ -241,3 +241,11 @@ document.getElementById('annee').textContent = new Date().getFullYear();
 if (new Date() >= new Date('2026-12-14T00:00:00')) {
   document.querySelectorAll('.annonce, .annonce-foire').forEach((e) => e.remove());
 }
+
+/* ── Icône du panier dans le menu : nombre d'articles gardé par la page de vente (js/vente.js) ── */
+(function () {
+  let n = 0;
+  try { n = Object.values(JSON.parse(localStorage.getItem('elixir-panier')) || {}).reduce((a, b) => a + (b > 0 ? b : 0), 0); } catch (e) { n = 0; }
+  document.querySelectorAll('[data-compte]').forEach((el) => { el.textContent = n; });
+  document.querySelectorAll('.btn-panier').forEach((b) => b.classList.toggle('plein', n > 0));
+})();

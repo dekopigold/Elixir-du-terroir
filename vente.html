@@ -26,8 +26,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=25">
-<link rel="stylesheet" href="css/vente.css?v=6">
+<link rel="stylesheet" href="css/style.css?v=26">
+<link rel="stylesheet" href="css/vente.css?v=7">
 </head>
 <body class="page-vente">
 <a class="skip" href="#main">Aller au contenu</a>
@@ -67,8 +67,8 @@
       </a>
     </nav>
     <div class="header-actions">
-      <button class="btn btn-ghost btn-sm v-ouvrir-panier" type="button" aria-haspopup="dialog" aria-controls="panier">
-        <svg aria-hidden="true"><use href="#i-panier"/></svg>Panier<span class="v-compte" data-compte>0</span>
+      <button class="btn-panier v-ouvrir-panier" type="button" aria-haspopup="dialog" aria-controls="panier" aria-label="Ouvrir le panier">
+        <svg aria-hidden="true"><use href="#i-panier"/></svg><span class="panier-badge" data-compte>0</span>
       </button>
       <button class="nav-toggle" aria-expanded="false" aria-controls="nav" aria-label="Ouvrir le menu">
         <span></span><span></span><span></span>
@@ -78,6 +78,18 @@
 </header>
 
 <main id="main" tabindex="-1">
+
+  <!-- 0. LES PRÉPARATIONS, en premier (construites depuis PRODUITS de js/data.js) -->
+  <section class="produits v-produits-tete" id="preparations">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Nos préparations</p>
+        <h2>Choisissez, on vous conseille</h2>
+        <p>Ajoutez au panier les préparations qui vous intéressent, puis touchez « Commander » : WhatsApp s'ouvre avec la liste déjà écrite. Vous recevez le prix, le mode d'emploi et le délai de livraison.</p>
+      </div>
+      <div class="product-grid" id="vente-produits"></div>
+    </div>
+  </section>
 
   <!-- 1. PROMESSE -->
   <section class="v-hero">
@@ -161,18 +173,6 @@
           <p>Nos préparations accompagnent le bien-être, elles ne remplacent pas un médecin. On préfère être honnêtes que vous décevoir.</p>
         </article>
       </div>
-    </div>
-  </section>
-
-  <!-- 5. LES PRÉPARATIONS (construites depuis PRODUITS de js/data.js) -->
-  <section class="produits" id="preparations">
-    <div class="wrap">
-      <div class="section-head">
-        <p class="eyebrow">Nos préparations</p>
-        <h2>Choisissez, on vous conseille</h2>
-        <p>Ajoutez au panier les préparations qui vous intéressent, puis touchez « Commander » : WhatsApp s'ouvre avec la liste déjà écrite. Vous recevez le prix, le mode d'emploi et le délai de livraison.</p>
-      </div>
-      <div class="product-grid" id="vente-produits"></div>
     </div>
   </section>
 
@@ -347,6 +347,6 @@
 </dialog>
 
 <script src="js/data.js?v=5"></script>
-<script src="js/vente.js?v=4"></script>
+<script src="js/vente.js?v=5"></script>
 </body>
 </html>
