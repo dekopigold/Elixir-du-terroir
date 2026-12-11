@@ -134,6 +134,8 @@
   /* ── Liens WhatsApp simples avec message prérempli ── */
   document.querySelectorAll('[data-wa]').forEach((a) => { a.href = waLien(a.dataset.wa); });
   afficher();
+  /* Arrivée depuis l'icône du panier de l'accueil (vente.html#panier) : le panier s'ouvre */
+  if (location.hash === '#panier' && dlg.showModal) dlg.showModal();
 
   /* ── Barre du bas (téléphone) : cachée tant que le bouton du haut est visible ── */
   const barre = document.querySelector('.v-barre');

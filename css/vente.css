@@ -168,3 +168,11 @@
 .v-final .btn, .v-barre .btn, .v-panier-pied .btn-wa { background: var(--rouge); color: #fff; }
 .v-final .btn svg { color: #fff; }
 .v-final .btn:hover, .v-barre .btn:hover, .v-panier-pied .btn-wa:hover { background: var(--rouge-fonce); }
+
+/* Les préparations arrivent en premier, juste sous la barre de menu flottante */
+.v-produits-tete { padding-top: calc(var(--entete) + 40px); }
+@media (min-width: 900px) { .v-produits-tete { padding-top: calc(var(--entete) + 56px); } }
+.v-hero { padding-top: 56px; }
+@media (min-width: 900px) { .v-hero { padding-top: 88px; } }
+.btn-panier.rebond { animation: rebond .4s var(--ease); }
+@media (prefers-reduced-motion: reduce) { .btn-panier.rebond { animation: none; } }
