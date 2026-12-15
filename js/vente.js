@@ -1,5 +1,5 @@
 /* Page de vente (vente.html) : cartes produits construites depuis PRODUITS de js/data.js, panier,
-   message WhatsApp avec la liste des produits, année du pied de page et retrait de l'annonce de la foire. */
+   message WhatsApp avec la liste des produits et année du pied de page. */
 
 (function () {
   const waLien = (message) => `https://wa.me/${SITE.whatsapp}?text=${encodeURIComponent(message)}`;
@@ -164,9 +164,4 @@
   marquer();
 
   document.getElementById('annee').textContent = new Date().getFullYear();
-
-  /* ── Annonce de la foire : retirée le 14 décembre 2026, comme sur index.html ── */
-  if (new Date() >= new Date('2026-12-14T00:00:00')) {
-    document.querySelectorAll('.annonce-foire').forEach((e) => e.remove());
-  }
 })();
