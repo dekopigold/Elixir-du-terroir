@@ -126,7 +126,18 @@ filtres.addEventListener('click', (e) => {
   listePlantes.querySelectorAll('.plant').forEach((carte) => {
     carte.hidden = choix !== 'Tout' && carte.dataset.cat !== choix;
   });
+  if (choix !== 'Tout') listePlantes.classList.remove('replie');
 });
+/* Sur téléphone, la liste montre 6 fiches ; le bouton affiche les autres (voir css « replie »). */
+const plantesPlus = document.getElementById('plantes-plus');
+if (plantesPlus && PLANTES.length > 6) {
+  listePlantes.classList.add('replie');
+  plantesPlus.textContent = `Voir les ${PLANTES.length - 6} autres fiches`;
+  plantesPlus.addEventListener('click', () => {
+    listePlantes.classList.remove('replie');
+    listePlantes.children[6]?.querySelector('button, a')?.focus({ preventScroll: true });
+  });
+}
 
 /* ── À la source ── */
 document.getElementById('episodes-liste').innerHTML = EPISODES.map((ep, i) => `

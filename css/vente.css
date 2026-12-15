@@ -176,3 +176,11 @@
 @media (min-width: 900px) { .v-hero { padding-top: 88px; } }
 .btn-panier.rebond { animation: rebond .4s var(--ease); }
 @media (prefers-reduced-motion: reduce) { .btn-panier.rebond { animation: none; } }
+
+/* ── Téléphone : boutons du panier sur toute la largeur de la carte, faciles à toucher ── */
+@media (max-width: 619px) {
+  .product-foot .btn[data-ajouter], .product-foot .v-qte { flex: 1 1 100%; }
+  .product-foot .btn[data-ajouter] { min-height: 48px; }
+  .product-foot .v-qte { justify-content: space-between; }
+  .product-foot .v-qte button { width: 48px; height: 44px; }
+}
