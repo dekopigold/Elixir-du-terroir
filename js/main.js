@@ -213,9 +213,8 @@ marquerDefilement();
   const bandeau = document.querySelector('.strip');
   const liste = bandeau && bandeau.querySelector('ul');
   if (!liste || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  /* Chaque mention garde son icône (HTML écrit dans index.html, pas de contenu venu d'ailleurs). La foire disparaît après sa date de fin. */
-  const finFoire = new Date() >= new Date('2026-12-14T00:00:00');
-  const mentions = [...liste.children].filter((li) => !(finFoire && li.classList.contains('annonce-foire'))).map((li) => li.innerHTML.trim());
+  /* Chaque mention garde son icône (HTML écrit dans index.html, pas de contenu venu d'ailleurs). */
+  const mentions = [...liste.children].map((li) => li.innerHTML.trim());
   const piste = document.createElement('div');
   piste.className = 'strip-piste';
   liste.replaceWith(piste);
@@ -247,11 +246,6 @@ marquerDefilement();
 
 document.getElementById('annee').textContent = new Date().getFullYear();
 
-
-/* ── Annonce de la foire : retirée le 14 décembre 2026, le lendemain de la fin de la Foire internationale de Lomé ── */
-if (new Date() >= new Date('2026-12-14T00:00:00')) {
-  document.querySelectorAll('.annonce, .annonce-foire').forEach((e) => e.remove());
-}
 
 /* ── Icône du panier dans le menu : nombre d'articles gardé par la page de vente (js/vente.js) ── */
 (function () {
