@@ -700,3 +700,31 @@ section { padding: 72px 0; }
   border: 2px solid var(--blanc);
 }
 .btn-panier.plein .panier-badge { background: var(--rouge); color: #fff; }
+
+/* ── Rendu mobile (téléphones 320 à 430 px, tablettes) ─────────────────────── */
+/* Étiquettes un peu plus grandes : 12 px se lisait mal sur téléphone. */
+.chip { font-size: .8125rem; }
+/* Légende de la photo d'accueil : posée dans le cadre (le cadre coupe ce qui dépasse). */
+@media (max-width: 899px) {
+  .arch-caption { bottom: 14px; max-width: calc(100% - 28px); white-space: normal; text-align: center; line-height: 1.35; padding: 8px 16px; box-shadow: 0 8px 20px -12px rgba(46, 29, 18, .5); }
+}
+/* Petits téléphones : la barre de menu tient sur la largeur de l'écran. */
+@media (max-width: 389px) {
+  .site-header .wrap { width: calc(100% - 24px); }
+  .header-inner { gap: 8px; padding: 0 4px 0 12px; }
+  .site-header .logo img { height: 34px; }
+  .header-actions { gap: 4px; }
+  .header-actions .btn-sm { padding-inline: 12px; }
+  .hero-stats { gap: 12px 14px; }
+  .hero-stats strong { font-size: 1.5rem; }
+  .hero-stats span { font-size: .8125rem; }
+}
+/* Fiches plantes : sur téléphone, les 6 premières, puis un bouton pour voir les autres. */
+.plantes-plus { display: none; }
+@media (max-width: 699px) {
+  .plant-grid.replie > .plant:nth-child(n+7) { display: none; }
+  .plant-grid.replie + .plantes-plus { display: flex; width: 100%; margin-top: 20px; }
+}
+/* Le bouton WhatsApp flottant respecte la barre du bas des iPhone. */
+.wa-float { margin-bottom: env(safe-area-inset-bottom); }
+@media (max-width: 699px) { .wa-float { width: 52px; height: 52px; right: 12px; bottom: 12px; } .wa-float svg { width: 28px; height: 28px; } }
