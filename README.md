@@ -2,7 +2,7 @@
 
 Site vitrine d'**Élixir du Terroir**, herboristerie traditionnelle à Zanguéra, Lomé (Togo). Réseaux : [TikTok @_elizir](https://www.tiktok.com/@_elizir) · [Facebook](https://www.facebook.com/people/Elixir-du-Terroir/61583865537441/) · [Instagram @elixirduterroir](https://www.instagram.com/elixirduterroir/).
 
-**En ligne : [alexcruss.github.io/ELIXIRDUTERROIR](https://alexcruss.github.io/ELIXIRDUTERROIR/)**
+**En ligne : [dekopigold.github.io/Elixir-du-terroir](https://dekopigold.github.io/Elixir-du-terroir/)**
 
 > Version maquette : les informations encore à valider avec la cliente portent la mention « à confirmer » sur le site.
 
@@ -66,7 +66,7 @@ Déjà en place dans le site :
 
 À faire une fois, avec un compte Google :
 
-1. **Search Console** ([search.google.com/search-console](https://search.google.com/search-console)) : ajouter la propriété « Préfixe de l'URL » `https://alexcruss.github.io/ELIXIRDUTERROIR/`, choisir la validation par **balise HTML**, coller la balise à l'endroit prévu dans `<head>` de `index.html`, publier, puis cliquer sur « Valider ».
+1. **Search Console** ([search.google.com/search-console](https://search.google.com/search-console)) : ajouter la propriété « Préfixe de l'URL » `https://dekopigold.github.io/Elixir-du-terroir/`, choisir la validation par **balise HTML**, coller la balise à l'endroit prévu dans `<head>` de `index.html`, publier, puis cliquer sur « Valider ».
 2. Dans Search Console, menu **Sitemaps** : envoyer `sitemap.xml`. Puis **Inspection de l'URL** sur l'adresse du site → « Demander l'indexation ».
 3. **Google Business Profile** ([business.google.com](https://business.google.com)) : à créer par la cliente avec son propre compte. Catégorie « Herboristerie », adresse à Zanguéra, téléphone, horaires, lien vers le site. C'est ce qui la fera apparaître sur Google Maps quand on cherche « herboriste Lomé ».
 4. Plus tard : un nom de domaine à elle (par exemple `elixirduterroir.com` ou `.tg`) donnera un site plus facile à retenir et à référencer. Il faudra alors mettre à jour l'adresse canonique, `og:url`, les données structurées et `sitemap.xml`.
