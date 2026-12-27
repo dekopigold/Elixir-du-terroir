@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; frame-src https://www.tiktok.com; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Commander vos préparations à base de plantes · Élixir du Terroir, Lomé</title>
@@ -27,7 +27,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css?v=29">
-<link rel="stylesheet" href="css/vente.css?v=8">
+<link rel="stylesheet" href="css/vente.css?v=9">
 </head>
 <body class="page-vente">
 <a class="skip" href="#main">Aller au contenu</a>
@@ -44,6 +44,10 @@
   <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7 3v5.5c0 4.5-3 8-7 9.5-4-1.5-7-5-7-9.5V6z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 12l2 2 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="i-wallet" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3 10h18M16 14.5h2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
   <symbol id="i-truck" viewBox="0 0 24 24"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="7" cy="17.5" r="1.8" fill="var(--blanc)" stroke="currentColor" stroke-width="1.8"/><circle cx="17" cy="17.5" r="1.8" fill="var(--blanc)" stroke="currentColor" stroke-width="1.8"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></symbol>
+  <symbol id="i-ig" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor"/></symbol>
+  <symbol id="i-fb" viewBox="0 0 24 24"><path d="M13.5 21v-7.5H16l.4-3H13.5V8.6c0-.9.3-1.5 1.5-1.5h1.5V4.4c-.3 0-1.2-.1-2.2-.1-2.2 0-3.8 1.4-3.8 3.9v2.3H8v3h2.5V21z" fill="currentColor"/></symbol>
+  <symbol id="i-tt" viewBox="0 0 24 24"><path d="M14.5 3h2.6a4.6 4.6 0 0 0 4 4v2.7a7.2 7.2 0 0 1-4-1.3v6.4a5.8 5.8 0 1 1-5.8-5.8c.3 0 .6 0 .9.1v2.8a3 3 0 1 0 2.3 2.9z" fill="currentColor"/></symbol>
 </svg>
 
 <header class="site-header">
@@ -55,6 +59,7 @@
     <nav class="nav" id="nav" aria-label="Navigation principale">
       <a href="./">Accueil</a>
       <a href="#preparations">Préparations</a>
+      <a href="#videos">Vidéos</a>
       <a href="#comment">Étapes</a>
       <a href="#questions">Questions</a>
     </nav>
@@ -77,9 +82,33 @@
       <div class="section-head">
         <p class="eyebrow">Nos préparations</p>
         <h2>Choisissez, on vous conseille</h2>
-        <p>Ajoutez au panier les préparations qui vous intéressent, puis touchez « Commander » : WhatsApp s'ouvre avec la liste déjà écrite. Vous recevez le prix, le mode d'emploi et le délai de livraison.</p>
+        <p>Les préparations de la boutique de Zanguéra, faites avec des plantes du Togo. Ajoutez celles qui vous intéressent au panier : WhatsApp s'ouvre avec la liste déjà écrite, et on vous répond avec le prix, le mode d'emploi et la livraison.</p>
       </div>
+      <ol class="v-mini-etapes" aria-label="Commander en trois étapes">
+        <li><b>1</b><span>Ajoutez au panier</span></li>
+        <li><b>2</b><span>Envoyez la liste sur WhatsApp</span></li>
+        <li><b>3</b><span>Payez une fois le prix confirmé</span></li>
+      </ol>
+      <ul class="v-confiance">
+        <li><svg aria-hidden="true"><use href="#i-tt"/></svg>68 K abonnés sur TikTok</li>
+        <li><svg aria-hidden="true"><use href="#i-check"/></svg>Conseil offert avant l'achat</li>
+        <li><svg aria-hidden="true"><use href="#i-wallet"/></svg>Yas, Flooz ou espèces</li>
+        <li><svg aria-hidden="true"><use href="#i-truck"/></svg>Livraison partout</li>
+      </ul>
       <div class="product-grid" id="vente-produits"></div>
+    </div>
+  </section>
+
+  <!-- 0 bis. VU SUR TIKTOK : les vidéos les plus vues (construites depuis PLANTES de js/data.js) -->
+  <section class="v-videos" id="videos">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Vu sur TikTok</p>
+        <h2>Nos conseils, regardés des centaines de milliers de fois</h2>
+        <p>Chaque jour depuis 2023, on explique les plantes en vidéo : où les trouver, comment les préparer et quand il vaut mieux voir un médecin. Regardez avant de commander.</p>
+      </div>
+      <div class="v-videos-liste" id="vente-videos"></div>
+      <a class="btn btn-ghost v-videos-tout" href="https://www.tiktok.com/@_elizir" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-tt"/></svg>Toutes nos vidéos sur TikTok</a>
     </div>
   </section>
 
@@ -96,6 +125,10 @@
           </a>
           <a class="btn btn-ghost" href="#preparations">Voir les préparations</a>
         </div>
+        <figure class="v-citation">
+          <blockquote>« Prendre soin de soi, c'est aussi apprendre à écouter la nature. »</blockquote>
+          <figcaption>Mari, fondatrice d'Élixir du Terroir</figcaption>
+        </figure>
         <ul class="v-rassure">
           <li><svg aria-hidden="true"><use href="#i-check"/></svg>Conseil offert avant l'achat</li>
           <li><svg aria-hidden="true"><use href="#i-check"/></svg>Yas, Flooz ou espèces</li>
@@ -165,6 +198,17 @@
           <p>Nos préparations accompagnent le bien-être, elles ne remplacent pas un médecin. On préfère être honnêtes que vous décevoir.</p>
         </article>
       </div>
+    </div>
+  </section>
+
+  <!-- 5. SUR NOS RÉSEAUX (construit depuis RESEAUX de js/data.js) -->
+  <section class="v-reseaux">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Sur nos réseaux</p>
+        <h2>Nos préparations en images</h2>
+      </div>
+      <div class="v-reseaux-liste" id="vente-reseaux"></div>
     </div>
   </section>
 
@@ -338,7 +382,26 @@
   </div>
 </dialog>
 
+<!-- Fenêtre vidéo : lecteur officiel TikTok, chargé seulement au clic -->
+<dialog class="video-modal" id="video-modal" aria-labelledby="video-titre">
+  <div class="modal-head">
+    <h3 id="video-titre">Vidéo</h3>
+    <button class="modal-close" type="button" aria-label="Fermer la vidéo">×</button>
+  </div>
+  <div class="player" id="video-player"></div>
+  <div class="modal-foot">
+    <a id="video-lien" href="https://www.tiktok.com/@_elizir" target="_blank" rel="noopener">Ouvrir sur TikTok</a>
+    <a class="btn btn-wa btn-sm" id="video-wa" href="https://wa.me/22896376439"><svg aria-hidden="true"><use href="#i-wa"/></svg>Demander conseil</a>
+  </div>
+</dialog>
+
+<!-- Message bref après « Ajouter au panier » -->
+<div class="v-toast" role="status" aria-live="polite">
+  <span data-toast-texte></span>
+  <button class="btn-lien v-ouvrir-panier" type="button" aria-haspopup="dialog" aria-controls="panier">Voir le panier</button>
+</div>
+
 <script src="js/data.js?v=5"></script>
-<script src="js/vente.js?v=6"></script>
+<script src="js/vente.js?v=7"></script>
 </body>
 </html>

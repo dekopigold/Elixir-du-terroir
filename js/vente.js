@@ -1,5 +1,6 @@
 /* Page de vente (vente.html) : cartes produits construites depuis PRODUITS de js/data.js, panier,
-   message WhatsApp avec la liste des produits et année du pied de page. */
+   message WhatsApp avec la liste des produits, vidéos TikTok les plus vues (PLANTES), visuels des réseaux (RESEAUX)
+   et année du pied de page. */
 
 (function () {
   const waLien = (message) => `https://wa.me/${SITE.whatsapp}?text=${encodeURIComponent(message)}`;
@@ -8,6 +9,7 @@
   /* Prix écrit en texte dans data.js (ex. '10 000 F') : on garde les chiffres pour le total. null = prix sur WhatsApp. */
   const prixNombre = (p) => (p.prix ? Number(String(p.prix).replace(/\D/g, '')) || null : null);
   const formatF = (n) => `${new Intl.NumberFormat('fr-FR').format(n)} F`;
+  const formatVues = (n) => new Intl.NumberFormat('fr-FR', { notation: 'compact', maximumFractionDigits: 1 }).format(n);
 
   /* ── Panier : { indexProduit: quantité }, gardé dans le navigateur s'il le permet ── */
   const CLE = 'elixir-panier';
@@ -44,8 +46,65 @@
             <button type="button" data-plus="${i}" aria-label="Ajouter un ${echapper(p.nom)}">+</button>
           </div>
         </div>
+        <a class="btn-lien v-question" data-wa="${echapper(`Bonjour Élixir du Terroir, j'ai une question sur ${p.nom} (${p.format}) avant de commander.`)}" href="https://wa.me/${SITE.whatsapp}">Une question sur ce produit ?</a>
       </div>
     </article>`).join('');
+
+  /* ── Vu sur TikTok : les 4 vidéos les plus vues ── */
+  const blocVideos = document.getElementById('vente-videos');
+  if (blocVideos && typeof PLANTES !== 'undefined') {
+    blocVideos.innerHTML = [...PLANTES].sort((a, b) => b.vues - a.vues).slice(0, 4).map((v) => `
+      <article class="v-video">
+        <button class="thumb" type="button" data-video="${v.id}" data-titre="${echapper(v.titre)}" aria-label="Voir la vidéo : ${echapper(v.titre)}">
+          <img src="img/videos/${v.id}.jpg" alt="" loading="lazy" decoding="async">
+          <span class="thumb-play">${ICONE('i-play')}</span>
+          <span class="thumb-vues">${ICONE('i-play')}${formatVues(v.vues)} vues</span>
+        </button>
+        <h3>${echapper(v.titre)}</h3>
+      </article>`).join('');
+  }
+
+  /* ── Visuels publiés sur Facebook et Instagram ── */
+  const blocReseaux = document.getElementById('vente-reseaux');
+  if (blocReseaux && typeof RESEAUX !== 'undefined') {
+    blocReseaux.innerHTML = RESEAUX.map((r) => `
+      <a class="post" href="${r.lien}" target="_blank" rel="noopener" aria-label="Voir la publication sur ${r.reseau}">
+        <img src="${r.image}" alt="${echapper(r.alt)}" loading="lazy" decoding="async">
+        <span class="post-reseau">${ICONE(r.reseau === 'Instagram' ? 'i-ig' : 'i-fb')}${r.reseau}</span>
+      </a>`).join('');
+  }
+
+  /* ── Fenêtre vidéo (lecteur officiel TikTok, chargé seulement au clic), comme sur index.html ── */
+  const modale = document.getElementById('video-modal');
+  const lecteur = document.getElementById('video-player');
+  function ouvrirVideo(id, titre) {
+    document.getElementById('video-titre').textContent = titre;
+    document.getElementById('video-lien').href = `${SITE.tiktok}/video/${id}`;
+    document.getElementById('video-wa').href = waLien(`Bonjour, j'ai vu votre vidéo « ${titre} » sur votre page de commande. J'aimerais un conseil.`);
+    lecteur.innerHTML = `<iframe src="https://www.tiktok.com/player/v1/${id}?autoplay=1&rel=0&description=1&music_info=0" title="${echapper(titre)}" allow="autoplay; fullscreen; encrypted-media; picture-in-picture" allowfullscreen></iframe>`;
+    if (typeof modale.showModal === 'function') modale.showModal();
+    else window.open(`${SITE.tiktok}/video/${id}`, '_blank', 'noopener');
+  }
+  if (modale) {
+    document.addEventListener('click', (e) => {
+      const b = e.target.closest('[data-video]');
+      if (b) ouvrirVideo(b.dataset.video, b.dataset.titre);
+    });
+    modale.querySelector('.modal-close').addEventListener('click', () => modale.close());
+    modale.addEventListener('click', (e) => { if (e.target === modale) modale.close(); });
+    modale.addEventListener('close', () => { lecteur.innerHTML = ''; });
+  }
+
+  /* ── Message bref « ajouté au panier », avec un lien vers le panier ── */
+  const toast = document.querySelector('.v-toast');
+  let minuterie;
+  function annoncer(nom) {
+    if (!toast) return;
+    toast.querySelector('[data-toast-texte]').textContent = `${nom} ajouté au panier`;
+    toast.classList.add('visible');
+    clearTimeout(minuterie);
+    minuterie = setTimeout(() => toast.classList.remove('visible'), 3500);
+  }
 
   const dlg = document.getElementById('panier');
   const ul = dlg.querySelector('[data-liste]');
@@ -118,12 +177,13 @@
     if (!b) return;
     if (b.dataset.ajouter !== undefined) {
       changer(b.dataset.ajouter, 1);
+      annoncer(PRODUITS[b.dataset.ajouter].nom);
       const nouveau = liste.querySelector(`[data-qte="${b.dataset.ajouter}"] [data-plus]`);
       if (nouveau) nouveau.focus();
       document.querySelectorAll('.v-ouvrir-panier').forEach((x) => { x.classList.remove('rebond'); void x.offsetWidth; x.classList.add('rebond'); });
     } else if (b.dataset.plus !== undefined) changer(b.dataset.plus, 1);
     else if (b.dataset.moins !== undefined) changer(b.dataset.moins, -1);
-    else if (b.classList.contains('v-ouvrir-panier')) { if (dlg.showModal) dlg.showModal(); }
+    else if (b.classList.contains('v-ouvrir-panier')) { if (toast) toast.classList.remove('visible'); if (dlg.showModal) dlg.showModal(); }
     else if (b.dataset.fermer !== undefined) dlg.close();
     else if (b.dataset.vider !== undefined) { panier = {}; sauver(); afficher(); }
   });
