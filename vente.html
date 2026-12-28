@@ -27,7 +27,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css?v=29">
-<link rel="stylesheet" href="css/vente.css?v=9">
+<link rel="stylesheet" href="css/vente.css?v=10">
 </head>
 <body class="page-vente">
 <a class="skip" href="#main">Aller au contenu</a>
@@ -372,6 +372,12 @@
     <div class="v-panier-total" data-total hidden></div>
     <label class="v-panier-champ" for="panier-ville">Ville ou quartier de livraison <small>(facultatif)</small></label>
     <input class="v-panier-input" id="panier-ville" type="text" autocomplete="address-level2" placeholder="Ex. Adidogomé, Lomé">
+    <div class="v-position">
+      <button class="btn btn-ghost v-position-btn" type="button" data-position>
+        <svg aria-hidden="true"><use href="#i-pin"/></svg><span data-position-texte>Partager ma position pour la livraison</span>
+      </button>
+      <p class="v-position-etat" data-position-etat aria-live="polite">Facultatif. Votre position n'est envoyée qu'à la boutique, dans votre message WhatsApp.</p>
+    </div>
     <p class="v-panier-note">Le prix, le tarif de livraison et les précautions vous sont confirmés sur WhatsApp avant de payer (Yas, Flooz ou espèces).</p>
   </div>
   <div class="v-panier-pied">
@@ -402,6 +408,6 @@
 </div>
 
 <script src="js/data.js?v=5"></script>
-<script src="js/vente.js?v=7"></script>
+<script src="js/vente.js?v=8"></script>
 </body>
 </html>

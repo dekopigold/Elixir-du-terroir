@@ -111,6 +111,45 @@
   const envoyer = dlg.querySelector('[data-envoyer]');
   const ville = document.getElementById('panier-ville');
 
+  /* ── Position du client (facultative) : demandée seulement quand il touche le bouton, avec l'accord du navigateur.
+     Gardée le temps de la page, jamais enregistrée ; elle part uniquement dans le message WhatsApp. ── */
+  let position = null;
+  const boutonPos = dlg.querySelector('[data-position]');
+  const textePos = dlg.querySelector('[data-position-texte]');
+  const etatPos = dlg.querySelector('[data-position-etat]');
+  const dire = (txt, cls) => { etatPos.textContent = txt; etatPos.className = `v-position-etat${cls ? ` ${cls}` : ''}`; };
+  if (!('geolocation' in navigator) || !window.isSecureContext) {
+    boutonPos.hidden = true;
+    etatPos.hidden = true;
+  } else {
+    boutonPos.addEventListener('click', () => {
+      if (position) { /* deuxième appui : on retire la position */
+        position = null;
+        boutonPos.classList.remove('ok');
+        textePos.textContent = 'Partager ma position pour la livraison';
+        dire("Position retirée du message.");
+        if (nbArticles()) envoyer.href = waLien(message());
+        return;
+      }
+      boutonPos.disabled = true;
+      textePos.textContent = 'Recherche de votre position…';
+      navigator.geolocation.getCurrentPosition((p) => {
+        position = { lat: p.coords.latitude.toFixed(6), lng: p.coords.longitude.toFixed(6), precision: Math.max(1, Math.round(p.coords.accuracy)) };
+        boutonPos.disabled = false;
+        boutonPos.classList.add('ok');
+        textePos.textContent = 'Position ajoutée · retirer';
+        dire(`Position ajoutée au message (à ${position.precision} m près). Touchez « Commander sur WhatsApp » pour l'envoyer.`, 'ok');
+        if (nbArticles()) envoyer.href = waLien(message());
+      }, (err) => {
+        boutonPos.disabled = false;
+        textePos.textContent = 'Partager ma position pour la livraison';
+        dire(err.code === 1
+          ? "Position refusée. Ce n'est pas grave : indiquez votre quartier ci-dessus, ou envoyez votre position directement dans WhatsApp."
+          : "Position introuvable pour l'instant. Indiquez votre quartier ci-dessus, ou envoyez votre position dans WhatsApp.", 'erreur');
+      }, { enableHighAccuracy: true, timeout: 15000, maximumAge: 60000 });
+    });
+  }
+
   function message() {
     const lignes = Object.entries(panier).map(([i, q]) => {
       const p = PRODUITS[i], n = prixNombre(p);
@@ -123,6 +162,7 @@
       ...lignes,
       ...(total ? [`Total produits : ${formatF(total)}`] : []),
       ...(lieu ? [`Livraison : ${lieu}`] : []),
+      ...(position ? [`Ma position : https://maps.google.com/?q=${position.lat},${position.lng} (à ${position.precision} m près)`] : []),
       '',
       "Pouvez-vous me confirmer le prix, la livraison et les précautions ? Je paierai par Yas, Flooz ou en espèces.",
     ].join('\n');

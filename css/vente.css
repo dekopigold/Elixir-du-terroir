@@ -254,3 +254,13 @@
 .v-toast .btn-lien { color: var(--peche); font-weight: 600; min-height: 40px; padding: 0 10px; }
 @media (min-width: 900px) { .v-toast { bottom: 24px; } }
 @media (prefers-reduced-motion: reduce) { .v-toast { transition: none; } }
+
+/* ── Position du client dans le panier ── */
+.v-position { display: grid; gap: 6px; }
+.v-position-btn { width: 100%; min-height: 48px; }
+.v-position-btn svg { width: 20px; height: 20px; }
+.v-position-btn.ok { background: var(--vert-clair); border-color: var(--vert); color: var(--vert); }
+.v-position-btn:disabled { opacity: .7; cursor: progress; }
+.v-position-etat { font-size: .8125rem; line-height: 1.45; color: var(--doux); }
+.v-position-etat.ok { color: var(--vert); }
+.v-position-etat.erreur { color: var(--bordeaux); }
