@@ -74,7 +74,7 @@ const vignette = (id, titre, vues) => `
     ${vues ? `<span class="thumb-vues">${ICONE('i-play')}${formatVues(vues)} vues</span>` : ''}
   </button>`;
 
-/* ── Produits, puis traitements et kits : le bouton ouvre la page de vente avec l'article ajouté au panier ── */
+/* ── Produits, atikédi, puis traitements et kits : le bouton ouvre la page de vente avec l'article ajouté au panier ── */
 const carteAccueil = ({ p, i }) => `
   <article class="p-mini" data-produit="${i}">
     ${photoProduit(p)}
@@ -86,7 +86,8 @@ const carteAccueil = ({ p, i }) => `
       <a class="btn btn-bordeaux btn-sm" data-commander aria-label="Commander : ${echapper(p.nom)}">Commander</a>
     </div>
   </article>`;
-document.getElementById('produits-liste').innerHTML = PRODUITS_TRIES.filter(({ p }) => !p.kit).map(carteAccueil).join('');
+document.getElementById('produits-liste').innerHTML = PRODUITS_TRIES.filter(({ p }) => !p.kit && !p.atikedi).map(carteAccueil).join('');
+document.getElementById('atikedi-liste').innerHTML = PRODUITS_TRIES.filter(({ p }) => p.atikedi).map(carteAccueil).join('');
 document.getElementById('kits-liste').innerHTML = PRODUITS_TRIES.filter(({ p }) => p.kit).map(carteAccueil).join('');
 function reglerCarte(carte) {
   const p = PRODUITS[carte.dataset.produit];

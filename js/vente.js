@@ -59,14 +59,15 @@
       </div>
     </article>`).join('');
 
-  /* ── Autres produits, puis traitements et kits : listes compactes ── */
+  /* ── Autres produits, atikédi, puis traitements et kits : listes compactes ── */
   const ligne = ({ p, i }) => `
     <li class="v-ligne" id="vente-produit-${i + 1}" data-produit="${i}">
       ${photoProduit(p)}
       <div class="v-ligne-nom"><h4>${echapper(p.nom)}</h4>${p.note ? `<p>${echapper(p.note)}</p>` : ''}${choixFormat(p, i)}</div>
       <div class="v-ligne-pied">${commande(p)}</div>
     </li>`;
-  document.getElementById('vente-autres').innerHTML = PRODUITS_TRIES.filter(({ p }) => !p.texte && !p.kit).map(ligne).join('');
+  document.getElementById('vente-autres').innerHTML = PRODUITS_TRIES.filter(({ p }) => !p.texte && !p.kit && !p.atikedi).map(ligne).join('');
+  document.getElementById('vente-atikedi').innerHTML = PRODUITS_TRIES.filter(({ p }) => p.atikedi).map(ligne).join('');
   document.getElementById('vente-kits').innerHTML = PRODUITS_TRIES.filter(({ p }) => p.kit).map(ligne).join('');
   const blocs = [...document.querySelectorAll('[data-produit]')];
   const cleDuBloc = (bloc) => {
