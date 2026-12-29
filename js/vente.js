@@ -9,11 +9,10 @@
   const formatVues = (n) => new Intl.NumberFormat('fr-FR', { notation: 'compact', maximumFractionDigits: 1 }).format(n);
 
   /* ── Articles : un par produit, ou un par format (« options »). Clé stable tirée du nom, pas de la position dans la liste. ── */
-  const cle = (nom) => nom.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-');
   const ARTICLES = {};
   PRODUITS.forEach((p) => {
     (p.options || [null]).forEach((o) => {
-      ARTICLES[cle(p.nom) + (o ? `_${o.id}` : '')] = {
+      ARTICLES[cleProduit(p, o)] = {
         p, nom: p.nom, detail: [p.format, o && o.nom].filter(Boolean).join(', '), prix: (o ? o.prix : p.prix) || null, aPartir: !!p.aPartir,
       };
     });
@@ -21,7 +20,7 @@
   const montant = (a, q) => (a.prix ? `${a.aPartir ? 'à partir de ' : ''}${formatPrix(a.prix * q)}` : 'prix sur WhatsApp');
 
   /* ── Panier : { clé d'article: quantité }, gardé dans le navigateur s'il le permet ── */
-  const CLE = 'elixir-panier-2';
+  const CLE = CLE_PANIER;
   let panier = {};
   try { panier = JSON.parse(localStorage.getItem(CLE)) || {}; } catch (e) { panier = {}; }
   Object.keys(panier).forEach((k) => { if (!Object.hasOwn(ARTICLES, k) || !(panier[k] > 0)) delete panier[k]; });
@@ -35,11 +34,7 @@
     afficher();
   }
 
-  /* ── Choix du format, prix et boutons du panier : les mêmes sur les cartes et dans les listes ── */
-  const choixFormat = (p, i) => (p.options ? `
-    <fieldset class="v-formats"><legend class="v-cache">Format de ${echapper(p.nom)}</legend>${p.options.map((o, n) => `
-      <label><input type="radio" name="format-${i}" value="${cle(p.nom)}_${o.id}"${n === 0 ? ' checked' : ''}><span>${echapper(o.nom)}</span></label>`).join('')}
-    </fieldset>` : '');
+  /* ── Prix et boutons du panier : les mêmes sur les cartes et dans les listes ── */
   const commande = (p) => `
     <span class="price" data-prix></span>
     <button class="btn btn-wa btn-sm" type="button" data-ajouter>${ICONE('i-panier')}<span>Ajouter<span class="v-long"> au panier</span></span></button>
@@ -49,35 +44,35 @@
       <button type="button" data-plus aria-label="Ajouter un ${echapper(p.nom)}">+</button>
     </div>`;
 
-  /* ── Préparations avec photo : cartes ── */
-  const numerotes = PRODUITS.map((p, i) => ({ p, i }));
-  document.getElementById('vente-produits').innerHTML = numerotes.filter(({ p }) => p.image).map(({ p, i }) => `
+  /* ── Préparations décrites (« texte ») : grandes cartes, best-seller en premier ── */
+  document.getElementById('vente-produits').innerHTML = PRODUITS_TRIES.filter(({ p }) => p.texte).map(({ p, i }) => `
     <article class="product" id="vente-produit-${i + 1}" data-produit="${i}">
-      <div class="product-visual photo" style="--img:url('${new URL(p.image, document.baseURI).href}')">
-        <img src="${p.image}" alt="${echapper(p.nom)}" loading="lazy" decoding="async"></div>
+      ${p.image ? `<div class="product-visual photo" style="--img:url('${new URL(p.image, document.baseURI).href}')">
+        <img src="${p.image}" alt="${echapper(p.nom)}" loading="lazy" decoding="async"></div>` : photoProduit({ ...p, meilleur: false })}
       <div class="product-body">
         <span class="chip" data-cat="${echapper(p.categorie)}">${echapper(p.categorie)}</span>
         <h3>${echapper(p.nom)}</h3>
-        <p class="format">${echapper(p.format)}</p>
+        ${p.format ? `<p class="format">${echapper(p.format)}</p>` : ''}
         <p>${echapper(p.texte)}</p>
         ${choixFormat(p, i)}
         <div class="product-foot">${commande(p)}</div>
-        <a class="btn-lien v-question" data-wa="${echapper(`Bonjour Élixir du Terroir, j'ai une question sur ${p.nom} (${p.format}) avant de commander.`)}" href="https://wa.me/${SITE.whatsapp}">Une question sur ce produit ?</a>
+        <a class="btn-lien v-question" data-wa="${echapper(`Bonjour Élixir du Terroir, j'ai une question sur ${p.nom}${p.format ? ` (${p.format})` : ''} avant de commander.`)}" href="https://wa.me/${SITE.whatsapp}">Une question sur ce produit ?</a>
       </div>
     </article>`).join('');
 
-  /* ── Produits sans photo, puis traitements et kits : listes compactes ── */
+  /* ── Autres produits, puis traitements et kits : listes compactes ── */
   const ligne = ({ p, i }) => `
     <li class="v-ligne" id="vente-produit-${i + 1}" data-produit="${i}">
+      ${photoProduit(p)}
       <div class="v-ligne-nom"><h4>${echapper(p.nom)}</h4>${p.note ? `<p>${echapper(p.note)}</p>` : ''}${choixFormat(p, i)}</div>
       <div class="v-ligne-pied">${commande(p)}</div>
     </li>`;
-  document.getElementById('vente-autres').innerHTML = numerotes.filter(({ p }) => !p.image && !p.kit).map(ligne).join('');
-  document.getElementById('vente-kits').innerHTML = numerotes.filter(({ p }) => p.kit).map(ligne).join('');
+  document.getElementById('vente-autres').innerHTML = PRODUITS_TRIES.filter(({ p }) => !p.texte && !p.kit).map(ligne).join('');
+  document.getElementById('vente-kits').innerHTML = PRODUITS_TRIES.filter(({ p }) => p.kit).map(ligne).join('');
   const blocs = [...document.querySelectorAll('[data-produit]')];
   const cleDuBloc = (bloc) => {
     const choisi = bloc.querySelector('.v-formats input:checked');
-    return choisi ? choisi.value : cle(PRODUITS[bloc.dataset.produit].nom);
+    return choisi ? choisi.value : cleProduit(PRODUITS[bloc.dataset.produit]);
   };
   document.addEventListener('change', (e) => { if (e.target.closest('.v-formats')) afficher(); });
 
@@ -266,6 +261,16 @@
   /* ── Liens WhatsApp simples avec message prérempli ── */
   document.querySelectorAll('[data-wa]').forEach((a) => { a.href = waLien(a.dataset.wa); });
   afficher();
+  /* Arrivée depuis un bouton « Commander » de l'accueil (vente.html?ajouter=miel) : l'article est ajouté et le panier s'ouvre.
+     L'adresse est nettoyée pour ne pas l'ajouter une deuxième fois si la page est rechargée. */
+  const demande = new URLSearchParams(location.search).get('ajouter');
+  if (demande !== null) {
+    history.replaceState(null, '', location.pathname);
+    if (Object.hasOwn(ARTICLES, demande)) {
+      changer(demande, 1);
+      if (dlg.showModal) dlg.showModal();
+    }
+  }
   /* Arrivée depuis l'icône du panier de l'accueil (vente.html#panier) : le panier s'ouvre */
   if (location.hash === '#panier' && dlg.showModal) dlg.showModal();
 

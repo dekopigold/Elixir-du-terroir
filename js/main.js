@@ -74,26 +74,29 @@ const vignette = (id, titre, vues) => `
     ${vues ? `<span class="thumb-vues">${ICONE('i-play')}${formatVues(vues)} vues</span>` : ''}
   </button>`;
 
-/* ── Produits (ceux marqués « accueil: false » ne s'affichent que sur vente.html) ── */
-const PRODUITS_ACCUEIL = PRODUITS.filter((p) => p.accueil !== false);
-/* Menu déroulant « Produits » (ordinateur) : un lien par produit */
-const menuProduits = document.getElementById('menu-produits');
-if (menuProduits) menuProduits.innerHTML = PRODUITS_ACCUEIL.map((p, i) => `<li><a href="#produit-${i + 1}">${echapper(p.nom)}</a></li>`).join('');
-document.getElementById('produits-liste').innerHTML = PRODUITS_ACCUEIL.map((p, i) => `
-  <article class="product reveal" id="produit-${i + 1}">
-    <div class="product-visual${p.image ? ' photo' : ''}"${p.image ? ` style="--img:url('${new URL(p.image, document.baseURI).href}')"` : ''}>${p.image
-      ? `<img src="${p.image}" alt="${echapper(p.nom)}" loading="lazy" decoding="async">`
-      : bouteille(p.visuel)}</div>
-    <div class="product-body">
-      <span class="chip" data-cat="${echapper(p.categorie)}">${echapper(p.categorie)}</span>
-      <h3>${echapper(p.nom)}${p.nomAConfirmer ? ' <span class="tbc">nom à confirmer</span>' : ''}</h3>
-      <p class="format">${echapper(p.format)}</p>
-      <div class="product-foot">
-        ${prixAffiche(p) ? `<span class="price">${echapper(prixAffiche(p))}</span>` : ''}
-        <a class="btn btn-bordeaux btn-sm" href="vente.html#vente-produit-${PRODUITS.indexOf(p) + 1}">Passer une commande</a>
-      </div>
+/* ── Produits, puis traitements et kits : le bouton ouvre la page de vente avec l'article ajouté au panier ── */
+const carteAccueil = ({ p, i }) => `
+  <article class="p-mini" data-produit="${i}">
+    ${photoProduit(p)}
+    <div class="p-mini-corps">
+      <h4>${echapper(p.nom)}</h4>
+      ${p.note || p.meilleur ? `<p class="p-note">${echapper(p.note || p.texte)}</p>` : ''}
+      ${choixFormat(p, i)}
+      <span class="price" data-prix></span>
+      <a class="btn btn-bordeaux btn-sm" data-commander aria-label="Commander : ${echapper(p.nom)}">Commander</a>
     </div>
-  </article>`).join('');
+  </article>`;
+document.getElementById('produits-liste').innerHTML = PRODUITS_TRIES.filter(({ p }) => !p.kit).map(carteAccueil).join('');
+document.getElementById('kits-liste').innerHTML = PRODUITS_TRIES.filter(({ p }) => p.kit).map(carteAccueil).join('');
+function reglerCarte(carte) {
+  const p = PRODUITS[carte.dataset.produit];
+  const choisi = carte.querySelector('.v-formats input:checked');
+  const o = choisi && p.options.find((x) => cleProduit(p, x) === choisi.value);
+  carte.querySelector('[data-prix]').textContent = o ? formatPrix(o.prix) : prixAffiche(p);
+  carte.querySelector('[data-commander]').href = `vente.html?ajouter=${cleProduit(p, o)}`;
+}
+document.querySelectorAll('.p-mini').forEach(reglerCarte);
+document.addEventListener('change', (e) => { const c = e.target.closest('.p-mini'); if (c) reglerCarte(c); });
 
 /* ── Plantes & astuces ── */
 const listePlantes = document.getElementById('plantes-liste');
@@ -250,7 +253,7 @@ document.getElementById('annee').textContent = new Date().getFullYear();
 /* ── Icône du panier dans le menu : nombre d'articles gardé par la page de vente (js/vente.js) ── */
 (function () {
   let n = 0;
-  try { n = Object.values(JSON.parse(localStorage.getItem('elixir-panier')) || {}).reduce((a, b) => a + (b > 0 ? b : 0), 0); } catch (e) { n = 0; }
+  try { n = Object.values(JSON.parse(localStorage.getItem(CLE_PANIER)) || {}).reduce((a, b) => a + (b > 0 ? b : 0), 0); } catch (e) { n = 0; }
   document.querySelectorAll('[data-compte]').forEach((el) => { el.textContent = n; });
   document.querySelectorAll('.btn-panier').forEach((b) => b.classList.toggle('plein', n > 0));
 })();

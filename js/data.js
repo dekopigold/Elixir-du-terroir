@@ -19,13 +19,13 @@ const SITE = {
    Les descriptions reprennent les étiquettes et les publications de la marque.
    Sans image, le site dessine une bouteille à partir de « visuel ».
    « nomAConfirmer » : true ajoute la mention « nom à confirmer ».
+   « meilleur » : true pour le best-seller, affiché en premier avec un badge (« Antibiotiques », Pierre, 29/12/2026).
+   « image: null » : l'emplacement affiche « Photo à venir ».
    « prix » : nombre en FCFA (null = « Prix sur WhatsApp »). « options » : plusieurs formats, chacun avec son prix.
-   « kit » : true range le produit dans « Traitements et kits ». Le nom sert à garder le panier du client : ajouter les nouveaux produits à la fin.
-   « accueil » : false retire le produit de la page d'accueil (il reste sur la page de vente vente.html). */
+   « kit » : true range le produit dans « Traitements et kits ». Le nom sert à garder le panier du client : ne pas le changer sans raison. */
 const PRODUITS = [
   {
     nom: 'Le Fruit Désir',
-    accueil: false,   // retiré de l'accueil le 10/12/2026 à la demande de Pierre, reste sur vente.html
     format: 'Bouteille, prête à boire',
     categorie: 'Bien-être féminin',
     texte: "Préparation traditionnelle à base de plantes, proposée comme accompagnement bien-être. Ce n'est pas un médicament et aucun résultat n'est garanti. Mode d'emploi et précautions expliqués sur WhatsApp.",
@@ -53,7 +53,6 @@ const PRODUITS = [
   },
   {
     nom: 'Mélange Spécial',
-    accueil: false,   // retiré de l'accueil le 10/12/2026 à la demande de Pierre, reste sur vente.html
     format: 'Écorces et racines, avec alcool',
     categorie: 'Préparation maison',
     texte: "Préparé à Lomé avec des écorces et des racines. Contient de l'alcool : déconseillé aux enfants, aux femmes enceintes, aux conducteurs et aux personnes sous traitement. Mode d'emploi indiqué sur l'étiquette.",
@@ -70,32 +69,32 @@ const PRODUITS = [
     image: 'img/produits/antibiox.jpg',
     visuel: { type: 'feuilles', etiquette: '#8C2333', bouchon: '#2F8F3A', lignes: ['Antibiox'] },
   },
-  /* Affiche « Nos produits » de la cliente (29/12/2026). Sans photo : affichés en liste sur vente.html, pas sur l'accueil. */
-  { nom: 'Antibiotiques', accueil: false, prix: 5000, note: "Préparation à base de plantes, ce n'est pas un médicament antibiotique." },
-  { nom: 'Hémorroïdes', accueil: false, prix: 8000 },
-  { nom: 'Perle intime', accueil: false, prix: 5000 },
-  { nom: 'Perle intime, écorces', accueil: false, prix: 10000 },
-  { nom: 'Erexium', accueil: false, options: [{ id: 'G', nom: 'Grand format', prix: 12000 }, { id: 'P', nom: 'Petit format', prix: 5000 }] },
-  { nom: 'Galanga', accueil: false, options: [{ id: 'G', nom: 'Grand format', prix: 20000 }, { id: 'P', nom: 'Petit format', prix: 10000 }] },
-  { nom: 'Baume', accueil: false, options: [{ id: 'G', nom: 'Grand format', prix: 7500 }, { id: 'P', nom: 'Petit format', prix: 3500 }] },
-  { nom: 'Grow Max', accueil: false, options: [{ id: 'G', nom: 'Grand format', prix: 20000 }, { id: 'P', nom: 'Petit format', prix: 15000 }] },
-  { nom: 'Calcium', accueil: false, prix: 7500 },
-  { nom: 'Thé équilibre vital', accueil: false, prix: 3500 },
-  { nom: 'Thé Sensia', accueil: false, prix: 7000 },
-  { nom: 'Sinusite', accueil: false, prix: 2500 },
-  { nom: 'Poudre de moringa', accueil: false, prix: 2000 },
-  { nom: 'Miel', accueil: false, prix: 3000 },
-  { nom: 'Suppo pour la hanche', accueil: false, prix: 5000 },
-  { nom: 'Ovule pour les femmes', accueil: false, prix: 3000 },
+  /* Affiche « Nos produits » de la cliente (29/12/2026). Photo : déposer le fichier dans img/produits/, puis écrire son chemin dans « image ». */
+  { nom: 'Antibiotiques', meilleur: true, categorie: 'Best-seller', image: null, prix: 5000, texte: "Préparation à base de plantes, ce n'est pas un médicament antibiotique." },
+  { nom: 'Hémorroïdes', image: null, prix: 8000 },
+  { nom: 'Perle intime', image: null, prix: 5000 },
+  { nom: 'Perle intime, écorces', image: null, prix: 10000 },
+  { nom: 'Erexium', image: null, options: [{ id: 'G', nom: 'Grand format', prix: 12000 }, { id: 'P', nom: 'Petit format', prix: 5000 }] },
+  { nom: 'Galanga', image: null, options: [{ id: 'G', nom: 'Grand format', prix: 20000 }, { id: 'P', nom: 'Petit format', prix: 10000 }] },
+  { nom: 'Baume', image: null, options: [{ id: 'G', nom: 'Grand format', prix: 7500 }, { id: 'P', nom: 'Petit format', prix: 3500 }] },
+  { nom: 'Grow Max', image: null, options: [{ id: 'G', nom: 'Grand format', prix: 20000 }, { id: 'P', nom: 'Petit format', prix: 15000 }] },
+  { nom: 'Calcium', image: null, prix: 7500 },
+  { nom: 'Thé équilibre vital', image: null, prix: 3500 },
+  { nom: 'Thé Sensia', image: null, prix: 7000 },
+  { nom: 'Sinusite', image: null, prix: 2500 },
+  { nom: 'Poudre de moringa', image: null, prix: 2000 },
+  { nom: 'Miel', image: null, prix: 3000 },
+  { nom: 'Suppo pour la hanche', image: null, prix: 5000 },
+  { nom: 'Ovule pour les femmes', image: null, prix: 3000 },
   /* Affiche « Traitements & kits » (29/12/2026). « aPartir » : le prix affiché est un minimum. */
-  { nom: "Érection molle", kit: true, accueil: false, prix: 15000, aPartir: true },
-  { nom: "Traitement complet de la faiblesse sexuelle", kit: true, accueil: false, prix: 30000, aPartir: true },
-  { nom: "Traitement pour les femmes", kit: true, accueil: false, prix: 8000, aPartir: true },
-  { nom: "Kit de grossesse", kit: true, accueil: false, prix: 28000, note: "Demandez l'avis de votre médecin ou de votre sage-femme avant toute prise." },
-  { nom: "Kit contre l'infection urinaire chez l'homme", kit: true, accueil: false, prix: 10000, aPartir: true, note: "Fièvre, douleurs ou sang : consultez un médecin sans attendre." },
-  { nom: "Kit contre l'infection urinaire chez la femme", kit: true, accueil: false, prix: 13000, note: "Fièvre, douleurs ou grossesse : consultez un médecin sans attendre." },
-  { nom: "Éjaculation précoce", kit: true, accueil: false, options: [{ id: 'P', nom: 'Petite boîte', prix: 10000 }, { id: 'G', nom: 'Grande boîte', prix: 15000 }] },
-  { nom: "Traitement naturel de l'infertilité chez l'homme", kit: true, accueil: false, prix: 30000, aPartir: true, note: "Faites d'abord des analyses avec un médecin." },
+  { nom: "Érection molle", kit: true, image: null, prix: 15000, aPartir: true },
+  { nom: "Traitement complet de la faiblesse sexuelle", kit: true, image: null, prix: 30000, aPartir: true },
+  { nom: "Traitement pour les femmes", kit: true, image: null, prix: 8000, aPartir: true },
+  { nom: "Kit de grossesse", kit: true, image: null, prix: 28000, note: "Demandez l'avis de votre médecin ou de votre sage-femme avant toute prise." },
+  { nom: "Kit contre l'infection urinaire chez l'homme", kit: true, image: null, prix: 10000, aPartir: true, note: "Fièvre, douleurs ou sang : consultez un médecin sans attendre." },
+  { nom: "Kit contre l'infection urinaire chez la femme", kit: true, image: null, prix: 13000, note: "Fièvre, douleurs ou grossesse : consultez un médecin sans attendre." },
+  { nom: "Éjaculation précoce", kit: true, image: null, options: [{ id: 'P', nom: 'Petite boîte', prix: 10000 }, { id: 'G', nom: 'Grande boîte', prix: 15000 }] },
+  { nom: "Traitement naturel de l'infertilité chez l'homme", kit: true, image: null, prix: 30000, aPartir: true, note: "Faites d'abord des analyses avec un médecin." },
 ];
 
 /* 15000 → « 15 000 F » ; « À partir de » quand le prix est un minimum ou qu'il y a plusieurs formats ; '' sans prix. */

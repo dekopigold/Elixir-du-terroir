@@ -31,7 +31,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/animations-pme.css?v=1">
-<link rel="stylesheet" href="css/style.css?v=29">
+<link rel="stylesheet" href="css/style.css?v=30">
 <!-- Données structurées pour Google : la boutique, le site et la FAQ (à garder en accord avec la page) -->
 <script type="application/ld+json">
 {
@@ -116,7 +116,10 @@
       <div class="ap-deroule">
         <a href="#produits">Produits</a>
         <button class="ap-deroule-btn" type="button" aria-expanded="false" aria-controls="menu-produits" aria-label="Liste des produits"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4"/></svg></button>
-        <ul class="ap-deroule-menu" id="menu-produits"></ul>
+        <ul class="ap-deroule-menu" id="menu-produits">
+          <li><a href="#nos-produits">Nos produits</a></li>
+          <li><a href="#nos-kits">Traitements et kits</a></li>
+        </ul>
       </div>
       <a href="#plantes">Plantes &amp; astuces</a>
       <a href="#source">À la source</a>
@@ -218,10 +221,14 @@
         <h2>Préparées à la boutique</h2>
         <p>Avant d'acheter, on vous explique comment prendre chaque préparation et pendant combien de temps, et on vous dit si elle convient à votre cas.</p>
       </div>
-      <div class="product-grid" id="produits-liste"></div>
+      <h3 class="v-sous-titre" id="nos-produits">Nos produits</h3>
+      <div class="p-grille" id="produits-liste"></div>
+      <h3 class="v-sous-titre" id="nos-kits">Traitements et kits</h3>
+      <p class="v-sous-texte">« À partir de » : le prix exact dépend de votre cas, on vous le donne sur WhatsApp. Ces préparations traditionnelles ne sont pas des médicaments et ne remplacent pas l'avis d'un médecin.</p>
+      <div class="p-grille" id="kits-liste"></div>
       <div class="vers-vente reveal">
-        <p>Tous nos produits, traitements et kits avec leurs prix, le panier et la commande en un message WhatsApp.</p>
-        <a class="btn btn-bordeaux" href="vente.html#preparations">Voir toutes les préparations et commander
+        <p>Les modes d'emploi, les précautions et votre panier sont sur la page de vente.</p>
+        <a class="btn btn-bordeaux" href="vente.html#preparations">Voir la page de vente
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </a>
       </div>
@@ -439,8 +446,9 @@
   </div>
 </dialog>
 
-<script src="js/data.js?v=6"></script>
-<script src="js/main.js?v=15"></script>
+<script src="js/data.js?v=7"></script>
+<script src="js/produits.js?v=1"></script>
+<script src="js/main.js?v=16"></script>
 <script src="vendor/gsap.min.js"></script>
 <script src="vendor/ScrollTrigger.min.js"></script>
 <script src="js/anim.js?v=4"></script>
