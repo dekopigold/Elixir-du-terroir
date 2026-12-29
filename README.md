@@ -34,7 +34,7 @@ Les textes fixes (fondatrice, boutique, FAQ) sont dans `index.html`.
 ## À demander à la cliente
 
 - [ ] Nom de famille de la fondatrice (le site dit « Marie », corrigé le 29/12/2026) et quelques lignes sur son parcours ; les mentions légales gardent « nom et prénom à confirmer »
-- [ ] Repère précis de la boutique à Zanguéra (rue, point de repère) : Pierre a donné « Zanguéra » comme adresse le 24/11/2026, le site n'a donc pas de plan
+- [x] Position de la boutique : 6.237284, 1.119640 (donnée par Pierre le 29/12/2026), reliée à Google Maps
 - [x] Prix des produits, traitements et kits : affiches de la cliente du 29/12/2026, dans `PRODUITS`
 - [ ] Le nom du flacon rouge à étiquette blanche « Traitement… » vu sur les photos
 - [ ] Tarif de livraison (le site dit « livraison partout, écrivez-nous pour le tarif »)

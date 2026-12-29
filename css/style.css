@@ -750,3 +750,7 @@ section { padding: 72px 0; }
 .p-mini .v-formats label { flex: 1 1 100%; }
 @media (min-width: 720px) { .p-mini .v-formats label { flex: 1 1 0; } .p-mini-corps { padding: 16px; } }
 .p-note { font-size: .8125rem; line-height: 1.4; color: var(--doux); }
+.map-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+.map-ph .btn-ghost { border-color: rgba(253, 250, 244, .55); color: var(--blanc); }
+.map-ph .btn-ghost svg { width: 20px; height: 20px; margin: 0; color: inherit; }
+.map-ph .btn-ghost:hover { background: var(--blanc); border-color: var(--blanc); color: var(--vert); }
