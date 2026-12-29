@@ -145,9 +145,10 @@
 .v-panier-info strong { display: block; font-weight: 600; color: var(--terre); line-height: 1.3; }
 .v-panier-info small { font-size: .8125rem; color: var(--doux); }
 .v-panier-liste .v-qte button { width: 36px; height: 36px; }
-.v-panier-total { display: flex; justify-content: space-between; gap: 12px; padding: 12px 0; border-top: 1px solid var(--filet); }
+.v-panier-total { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; padding: 12px 0; border-top: 1px solid var(--filet); }
 .v-panier-total[hidden] { display: none; }
 .v-panier-total strong { color: var(--terre); font-weight: 600; text-align: right; }
+.v-panier-total small { flex: 1 1 100%; margin-top: -8px; font-size: .8125rem; color: var(--doux); }
 .v-panier-champ { font-size: .875rem; font-weight: 500; color: var(--terre); }
 .v-panier-champ small { font-weight: 400; color: var(--doux); }
 .v-panier-input { width: 100%; min-height: 48px; padding: 0 14px; border: 1.5px solid rgba(46, 29, 18, .2); border-radius: var(--rayon-ctrl); font: inherit; font-size: 1rem; background: #fff; color: var(--texte); margin-top: -6px; }
