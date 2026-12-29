@@ -178,14 +178,14 @@
   function message() {
     const lignes = Object.entries(panier).map(([k, q]) => {
       const a = ARTICLES[k];
-      return `- ${q} × ${a.nom}${a.detail ? ` (${a.detail})` : ''}${a.prix ? ` : ${montant(a, q)}` : ''}`;
+      return `- ${q} × ${a.nom}${a.detail ? ` (${a.detail})` : ''}${a.prix ? ` : ${montant(a, q)}` : ' : prix à confirmer'}`;
     });
     const total = totalConnu();
     const lieu = ville.value.trim();
     return [
       "Bonjour Élixir du Terroir, je souhaite commander :",
       ...lignes,
-      ...(total ? [`Total produits : ${total}`] : []),
+      ...(total ? [`Total produits : ${total}${resteAConfirmer() ? ', sans les articles au prix à confirmer' : ''}`] : []),
       ...(lieu ? [`Livraison : ${lieu}`] : []),
       ...(position ? [`Ma position : https://maps.google.com/?q=${position.lat},${position.lng} (à ${position.precision} m près)`] : []),
       '',
@@ -193,12 +193,15 @@
     ].join('\n');
   }
 
-  /* Total en texte, seulement si chaque article du panier a un prix ; « à partir de » si l'un d'eux est un minimum */
+  /* Total en texte des articles qui ont un prix (null si aucun n'en a) ; « à partir de » si l'un d'eux est un minimum */
   function totalConnu() {
-    const e = Object.entries(panier).map(([k, q]) => [ARTICLES[k], q]);
-    if (!e.length || e.some(([a]) => !a.prix)) return null;
+    const e = Object.entries(panier).map(([k, q]) => [ARTICLES[k], q]).filter(([a]) => a.prix);
+    if (!e.length) return null;
     return `${e.some(([a]) => a.aPartir) ? 'à partir de ' : ''}${formatPrix(e.reduce((t, [a, q]) => t + a.prix * q, 0))}`;
   }
+
+  /* Vrai si un article du panier n'a pas encore de prix : il n'est pas compté dans le total */
+  const resteAConfirmer = () => Object.keys(panier).some((k) => !ARTICLES[k].prix);
 
   function afficher() {
     const n = nbArticles();
@@ -232,7 +235,7 @@
     dlg.querySelector('[data-vider]').hidden = n === 0;
     const total = totalConnu(), boite = dlg.querySelector('[data-total]');
     boite.hidden = !n;
-    boite.innerHTML = total ? `<span>Total produits</span><strong>${total}</strong>` : `<span>${n} article(s)</span><strong>Prix confirmé sur WhatsApp</strong>`;
+    boite.innerHTML = total ? `<span>Total produits</span><strong>${total}</strong>${resteAConfirmer() ? '<small>Sans les articles dont le prix est donné sur WhatsApp.</small>' : ''}` : `<span>${n} article(s)</span><strong>Prix confirmé sur WhatsApp</strong>`;
     envoyer.setAttribute('aria-disabled', String(n === 0));
     envoyer.href = n ? waLien(message()) : '#';
   }

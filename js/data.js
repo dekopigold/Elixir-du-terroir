@@ -87,6 +87,12 @@ const PRODUITS = [
   { nom: 'Miel', image: null, prix: 3000 },
   { nom: 'Suppo pour la hanche', image: null, prix: 5000 },
   { nom: 'Ovule pour les femmes', image: null, prix: 3000 },
+  /* Atikedi (Pierre, 29/12/2026) : prix différents selon la carafe, pas encore donnés. Écrire le montant dans « prix » dès qu'il est connu.
+     Photos : publication TikTok 7719198978327203080. */
+  { nom: 'Atikedi, carafe haute', image: 'img/produits/atikedi-carafe-haute.jpg', prix: null, note: 'Carafe en verre, bouchon en liège.' },
+  { nom: 'Atikedi, carafe ronde', image: 'img/produits/atikedi-carafe-ronde.jpg', prix: null, note: 'Carafe en verre, bouchon en liège.' },
+  { nom: 'Atikedi, bocal strié', image: 'img/produits/atikedi-bocal-strie.jpg', prix: null, note: 'Bocal en verre avec robinet.' },
+  { nom: 'Atikedi, bocal à anse', image: 'img/produits/atikedi-bocal-anse.jpg', prix: null, note: 'Bocal en verre avec anse et robinet.' },
   /* Affiche « Traitements & kits » (29/12/2026). « aPartir » : le prix affiché est un minimum. */
   { nom: "Érection molle", kit: true, image: null, prix: 15000, aPartir: true },
   { nom: "Traitement complet de la faiblesse sexuelle", kit: true, image: null, prix: 30000, aPartir: true },
@@ -98,11 +104,11 @@ const PRODUITS = [
   { nom: "Traitement naturel de l'infertilité chez l'homme", kit: true, image: null, prix: 30000, aPartir: true, note: "Faites d'abord des analyses avec un médecin." },
 ];
 
-/* 15000 → « 15 000 F » ; « À partir de » quand le prix est un minimum ou qu'il y a plusieurs formats ; '' sans prix. */
+/* 15000 → « 15 000 F » ; « À partir de » quand le prix est un minimum ou qu'il y a plusieurs formats ; « Prix sur WhatsApp » sans prix. */
 const formatPrix = (n) => `${String(n).replace(/\B(?=(\d{3})+$)/g, '\u00a0')}\u00a0F`;
 const prixAffiche = (p) => {
   if (p.options) return `À partir de ${formatPrix(Math.min(...p.options.map((o) => o.prix)))}`;
-  return p.prix ? `${p.aPartir ? 'À partir de ' : ''}${formatPrix(p.prix)}` : '';
+  return p.prix ? `${p.aPartir ? 'À partir de ' : ''}${formatPrix(p.prix)}` : 'Prix sur WhatsApp';
 };
 
 /* Visuels publiés sur Facebook et Instagram (dossier img/reseaux), chacun relié à sa publication. */
