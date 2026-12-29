@@ -25,22 +25,22 @@ const SITE = {
    « kit » : true range le produit dans « Traitements et kits ». Le nom sert à garder le panier du client : ne pas le changer sans raison. */
 const PRODUITS = [
   {
-    nom: 'Le Fruit Désir',
+    nom: 'Le Fruit du Désir',
     format: 'Bouteille, prête à boire',
     categorie: 'Bien-être féminin',
     texte: "Préparation traditionnelle à base de plantes, proposée comme accompagnement bien-être. Ce n'est pas un médicament et aucun résultat n'est garanti. Mode d'emploi et précautions expliqués sur WhatsApp.",
     prix: 8000,
     image: 'img/produits/fruit-desir.jpg',
-    visuel: { type: 'liquide', liquide: '#6E1A26', etiquette: '#8C2333', bouchon: '#6FA35A', lignes: ['Le Fruit', 'Désir'] },
+    visuel: { type: 'liquide', liquide: '#6E1A26', etiquette: '#8C2333', bouchon: '#6FA35A', lignes: ['Le Fruit', 'du Désir'] },
   },
   {
-    nom: 'Le Fruit Désir, écorces',
+    nom: 'Le Fruit du Désir, écorces',
     format: 'Écorces à préparer',
     categorie: 'Bien-être féminin',
     texte: "La même recette en écorces séchées, à préparer chez vous en suivant nos indications. Pas un médicament.",
     prix: 15000,
     image: 'img/produits/fruit-desir-ecorces.jpg',
-    visuel: { type: 'ecorces', etiquette: '#8C2333', bouchon: '#6FA35A', lignes: ['Le Fruit', 'Désir'] },
+    visuel: { type: 'ecorces', etiquette: '#8C2333', bouchon: '#6FA35A', lignes: ['Le Fruit', 'du Désir'] },
   },
   {
     nom: 'VIRILIS',
@@ -107,7 +107,7 @@ const prixAffiche = (p) => {
 /* Visuels publiés sur Facebook et Instagram (dossier img/reseaux), chacun relié à sa publication. */
 const RESEAUX = [
   { image: 'img/reseaux/p2.jpg', lien: 'https://www.instagram.com/elixirduterroir/p/DeXd5halJWM/', reseau: 'Instagram',
-    alt: "Visuel « La nature a ses secrets, nous savons les valoriser » avec les bouteilles Le Fruit Désir et VIRILIS" },
+    alt: "Visuel « La nature a ses secrets, nous savons les valoriser » avec les bouteilles Le Fruit du Désir et VIRILIS" },
   { image: 'img/reseaux/p1.jpg', lien: 'https://www.instagram.com/elixirduterroir/p/DeY-DoXAYpj/', reseau: 'Instagram',
     alt: "Visuel « Ravivez la flamme » présentant VIRILIS, formule sans alcool" },
   { image: 'img/reseaux/p3.jpg', lien: 'https://www.instagram.com/elixirduterroir/p/DeU5Gn8gazZ/', reseau: 'Instagram',

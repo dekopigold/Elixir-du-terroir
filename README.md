@@ -9,7 +9,7 @@ Site vitrine d'**Élixir du Terroir**, herboristerie traditionnelle à Zanguéra
 ## Ce que fait le site
 
 - Présente la marque, la fondatrice et la boutique de Zanguéra
-- Montre les préparations (Le Fruit Désir, VIRILIS, Mélange Spécial, Antibiox, plantes au détail), avec commande par WhatsApp et message prérempli
+- Montre les préparations (Le Fruit du Désir, VIRILIS, Mélange Spécial, Antibiox, plantes au détail), avec commande par WhatsApp et message prérempli
 - Affiche les visuels publiés sur Facebook et Instagram, avec les liens vers les trois réseaux
 - Regroupe les astuces TikTok en **fiches plantes** filtrables, avec la vidéo lisible sur place
 - Reprend la série « À la source » (villages, marché d'Akodésséwa) épisode par épisode
