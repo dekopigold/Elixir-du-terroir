@@ -27,7 +27,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css?v=29">
-<link rel="stylesheet" href="css/vente.css?v=10">
+<link rel="stylesheet" href="css/vente.css?v=11">
 </head>
 <body class="page-vente">
 <a class="skip" href="#main">Aller au contenu</a>
@@ -59,6 +59,7 @@
     <nav class="nav" id="nav" aria-label="Navigation principale">
       <a href="./">Accueil</a>
       <a href="#preparations">Préparations</a>
+      <a href="#kits">Kits</a>
       <a href="#videos">Vidéos</a>
       <a href="#comment">Étapes</a>
       <a href="#questions">Questions</a>
@@ -82,12 +83,12 @@
       <div class="section-head">
         <p class="eyebrow">Nos préparations</p>
         <h2>Choisissez, on vous conseille</h2>
-        <p>Les préparations de la boutique de Zanguéra, faites avec des plantes du Togo. Ajoutez celles qui vous intéressent au panier : WhatsApp s'ouvre avec la liste déjà écrite, et on vous répond avec le prix, le mode d'emploi et la livraison.</p>
+        <p>Les préparations de la boutique de Zanguéra, faites avec des plantes du Togo. Ajoutez celles qui vous intéressent au panier : WhatsApp s'ouvre avec la liste déjà écrite, et on vous répond avec le mode d'emploi, les précautions et la livraison.</p>
       </div>
       <ol class="v-mini-etapes" aria-label="Commander en trois étapes">
         <li><b>1</b><span>Ajoutez au panier</span></li>
         <li><b>2</b><span>Envoyez la liste sur WhatsApp</span></li>
-        <li><b>3</b><span>Payez une fois le prix confirmé</span></li>
+        <li><b>3</b><span>Payez une fois la commande confirmée</span></li>
       </ol>
       <ul class="v-confiance">
         <li><svg aria-hidden="true"><use href="#i-tt"/></svg>68 K abonnés sur TikTok</li>
@@ -96,6 +97,14 @@
         <li><svg aria-hidden="true"><use href="#i-truck"/></svg>Livraison partout</li>
       </ul>
       <div class="product-grid" id="vente-produits"></div>
+
+      <h3 class="v-sous-titre" id="autres-produits">Nos autres produits</h3>
+      <p class="v-sous-texte">Prix en francs CFA. Choisissez le grand ou le petit format quand il y en a deux.</p>
+      <ul class="v-lignes" id="vente-autres"></ul>
+
+      <h3 class="v-sous-titre" id="kits">Traitements et kits</h3>
+      <p class="v-sous-texte">« À partir de » : le prix exact dépend de votre cas, on vous le donne sur WhatsApp avant la commande. Ces préparations traditionnelles ne sont pas des médicaments et ne remplacent pas l'avis d'un médecin.</p>
+      <ul class="v-lignes" id="vente-kits"></ul>
     </div>
   </section>
 
@@ -261,7 +270,7 @@
     <div class="wrap">
       <ul class="infos v-infos">
         <li><span class="ico"><svg aria-hidden="true"><use href="#i-lock"/></svg></span><div><strong>Discrétion</strong>Vos questions restent entre vous et nous. Rien n'est publié ni transmis.</div></li>
-        <li><span class="ico"><svg aria-hidden="true"><use href="#i-wallet"/></svg></span><div><strong>Paiement simple</strong>Yas, Flooz ou espèces, une fois le prix confirmé.</div></li>
+        <li><span class="ico"><svg aria-hidden="true"><use href="#i-wallet"/></svg></span><div><strong>Paiement simple</strong>Yas, Flooz ou espèces, une fois la commande confirmée.</div></li>
         <li><span class="ico"><svg aria-hidden="true"><use href="#i-truck"/></svg></span><div><strong>Livraison partout, le lundi</strong>Le tarif vous est donné avant la commande.</div></li>
         <li><span class="ico"><svg aria-hidden="true"><use href="#i-shield"/></svg></span><div><strong>Précautions claires</strong>Chaque préparation est vendue avec son mode d'emploi et ses contre-indications.</div></li>
       </ul>
@@ -278,7 +287,7 @@
       <div class="faq-list">
         <details>
           <summary>Combien coûtent les préparations ?</summary>
-          <p>Le prix dépend de la préparation et du format. On vous le donne sur WhatsApp en même temps que le conseil, avant toute commande : vous ne payez rien tant que vous n'êtes pas d'accord.</p>
+          <p>Les prix sont affichés sur cette page, en francs CFA. Pour les traitements « à partir de », le prix exact dépend de votre cas : on vous le donne sur WhatsApp avant la commande. Vous ne payez rien tant que vous n'êtes pas d'accord.</p>
         </details>
         <details>
           <summary>Comment payer ?</summary>
@@ -378,7 +387,7 @@
       </button>
       <p class="v-position-etat" data-position-etat aria-live="polite">Facultatif. Votre position n'est envoyée qu'à la boutique, dans votre message WhatsApp.</p>
     </div>
-    <p class="v-panier-note">Le prix, le tarif de livraison et les précautions vous sont confirmés sur WhatsApp avant de payer (Yas, Flooz ou espèces).</p>
+    <p class="v-panier-note">Le total ne compte pas la livraison. Le tarif de livraison et les précautions vous sont confirmés sur WhatsApp avant de payer (Yas, Flooz ou espèces).</p>
   </div>
   <div class="v-panier-pied">
     <a class="btn btn-wa btn-clignote btn-lg" href="https://wa.me/22896376439" data-envoyer aria-disabled="true">
@@ -407,7 +416,7 @@
   <button class="btn-lien v-ouvrir-panier" type="button" aria-haspopup="dialog" aria-controls="panier">Voir le panier</button>
 </div>
 
-<script src="js/data.js?v=5"></script>
-<script src="js/vente.js?v=8"></script>
+<script src="js/data.js?v=6"></script>
+<script src="js/vente.js?v=9"></script>
 </body>
 </html>

@@ -1,5 +1,5 @@
 /* Contenu du site : c'est ici qu'on modifie les produits, les fiches plantes et les épisodes.
-   Les vues TikTok sont relevées le 29/10/2026. Les champs « prix » à null s'affichent « Prix sur WhatsApp ». */
+   Les vues TikTok sont relevées le 29/10/2026. Prix en FCFA (affiches de la cliente, 29/12/2026). */
 
 const SITE = {
   whatsapp: '22896376439',
@@ -19,6 +19,8 @@ const SITE = {
    Les descriptions reprennent les étiquettes et les publications de la marque.
    Sans image, le site dessine une bouteille à partir de « visuel ».
    « nomAConfirmer » : true ajoute la mention « nom à confirmer ».
+   « prix » : nombre en FCFA (null = « Prix sur WhatsApp »). « options » : plusieurs formats, chacun avec son prix.
+   « kit » : true range le produit dans « Traitements et kits ». Le nom sert à garder le panier du client : ajouter les nouveaux produits à la fin.
    « accueil » : false retire le produit de la page d'accueil (il reste sur la page de vente vente.html). */
 const PRODUITS = [
   {
@@ -27,7 +29,7 @@ const PRODUITS = [
     format: 'Bouteille, prête à boire',
     categorie: 'Bien-être féminin',
     texte: "Préparation traditionnelle à base de plantes, proposée comme accompagnement bien-être. Ce n'est pas un médicament et aucun résultat n'est garanti. Mode d'emploi et précautions expliqués sur WhatsApp.",
-    prix: null,
+    prix: 8000,
     image: 'img/produits/fruit-desir.jpg',
     visuel: { type: 'liquide', liquide: '#6E1A26', etiquette: '#8C2333', bouchon: '#6FA35A', lignes: ['Le Fruit', 'Désir'] },
   },
@@ -36,7 +38,7 @@ const PRODUITS = [
     format: 'Écorces à préparer',
     categorie: 'Bien-être féminin',
     texte: "La même recette en écorces séchées, à préparer chez vous en suivant nos indications. Pas un médicament.",
-    prix: null,
+    prix: 15000,
     image: 'img/produits/fruit-desir-ecorces.jpg',
     visuel: { type: 'ecorces', etiquette: '#8C2333', bouchon: '#6FA35A', lignes: ['Le Fruit', 'Désir'] },
   },
@@ -45,7 +47,7 @@ const PRODUITS = [
     format: 'Bouteille, sans alcool',
     categorie: 'Bien-être intime',
     texte: "Préparation traditionnelle sans alcool, à base de plantes et de racines, proposée pour le bien-être intime. Ce n'est pas un médicament et aucun effet n'est garanti. Déconseillée sans avis médical en cas de traitement ou de maladie du cœur.",
-    prix: null,
+    prix: 5000,
     image: 'img/produits/virilis.jpg',
     visuel: { type: 'liquide', liquide: '#7A4A2A', etiquette: '#4C7A3C', bouchon: '#6FA35A', lignes: ['VIRILIS'] },
   },
@@ -55,7 +57,7 @@ const PRODUITS = [
     format: 'Écorces et racines, avec alcool',
     categorie: 'Préparation maison',
     texte: "Préparé à Lomé avec des écorces et des racines. Contient de l'alcool : déconseillé aux enfants, aux femmes enceintes, aux conducteurs et aux personnes sous traitement. Mode d'emploi indiqué sur l'étiquette.",
-    prix: null,
+    prix: 10000,
     image: 'img/produits/melange-special.jpg',
     visuel: { type: 'ecorces', etiquette: '#F4EEE4', texteEtiquette: '#8C2333', bouchon: '#D9602B', lignes: ['Mélange', 'Spécial'] },
   },
@@ -64,11 +66,44 @@ const PRODUITS = [
     format: 'Poudre de plantes, en pot',
     categorie: 'Confort urinaire',
     texte: "Poudre de plantes traditionnellement utilisées pour le confort urinaire. Ce n'est ni un antibiotique ni un traitement : en cas de brûlures, de fièvre ou de douleurs, consultez un médecin.",
-    prix: null,
+    options: [{ id: 'G', nom: 'Grand format', prix: 12000 }, { id: 'P', nom: 'Petit format', prix: 5000 }],
     image: 'img/produits/antibiox.jpg',
     visuel: { type: 'feuilles', etiquette: '#8C2333', bouchon: '#2F8F3A', lignes: ['Antibiox'] },
   },
+  /* Affiche « Nos produits » de la cliente (29/12/2026). Sans photo : affichés en liste sur vente.html, pas sur l'accueil. */
+  { nom: 'Antibiotiques', accueil: false, prix: 5000, note: "Préparation à base de plantes, ce n'est pas un médicament antibiotique." },
+  { nom: 'Hémorroïdes', accueil: false, prix: 8000 },
+  { nom: 'Perle intime', accueil: false, prix: 5000 },
+  { nom: 'Perle intime, écorces', accueil: false, prix: 10000 },
+  { nom: 'Erexium', accueil: false, options: [{ id: 'G', nom: 'Grand format', prix: 12000 }, { id: 'P', nom: 'Petit format', prix: 5000 }] },
+  { nom: 'Galanga', accueil: false, options: [{ id: 'G', nom: 'Grand format', prix: 20000 }, { id: 'P', nom: 'Petit format', prix: 10000 }] },
+  { nom: 'Baume', accueil: false, options: [{ id: 'G', nom: 'Grand format', prix: 7500 }, { id: 'P', nom: 'Petit format', prix: 3500 }] },
+  { nom: 'Grow Max', accueil: false, options: [{ id: 'G', nom: 'Grand format', prix: 20000 }, { id: 'P', nom: 'Petit format', prix: 15000 }] },
+  { nom: 'Calcium', accueil: false, prix: 7500 },
+  { nom: 'Thé équilibre vital', accueil: false, prix: 3500 },
+  { nom: 'Thé Sensia', accueil: false, prix: 7000 },
+  { nom: 'Sinusite', accueil: false, prix: 2500 },
+  { nom: 'Poudre de moringa', accueil: false, prix: 2000 },
+  { nom: 'Miel', accueil: false, prix: 3000 },
+  { nom: 'Suppo pour la hanche', accueil: false, prix: 5000 },
+  { nom: 'Ovule pour les femmes', accueil: false, prix: 3000 },
+  /* Affiche « Traitements & kits » (29/12/2026). « aPartir » : le prix affiché est un minimum. */
+  { nom: "Érection molle", kit: true, accueil: false, prix: 15000, aPartir: true },
+  { nom: "Traitement complet de la faiblesse sexuelle", kit: true, accueil: false, prix: 30000, aPartir: true },
+  { nom: "Traitement pour les femmes", kit: true, accueil: false, prix: 8000, aPartir: true },
+  { nom: "Kit de grossesse", kit: true, accueil: false, prix: 28000, note: "Demandez l'avis de votre médecin ou de votre sage-femme avant toute prise." },
+  { nom: "Kit contre l'infection urinaire chez l'homme", kit: true, accueil: false, prix: 10000, aPartir: true, note: "Fièvre, douleurs ou sang : consultez un médecin sans attendre." },
+  { nom: "Kit contre l'infection urinaire chez la femme", kit: true, accueil: false, prix: 13000, note: "Fièvre, douleurs ou grossesse : consultez un médecin sans attendre." },
+  { nom: "Éjaculation précoce", kit: true, accueil: false, options: [{ id: 'P', nom: 'Petite boîte', prix: 10000 }, { id: 'G', nom: 'Grande boîte', prix: 15000 }] },
+  { nom: "Traitement naturel de l'infertilité chez l'homme", kit: true, accueil: false, prix: 30000, aPartir: true, note: "Faites d'abord des analyses avec un médecin." },
 ];
+
+/* 15000 → « 15 000 F » ; « À partir de » quand le prix est un minimum ou qu'il y a plusieurs formats ; '' sans prix. */
+const formatPrix = (n) => `${String(n).replace(/\B(?=(\d{3})+$)/g, '\u00a0')}\u00a0F`;
+const prixAffiche = (p) => {
+  if (p.options) return `À partir de ${formatPrix(Math.min(...p.options.map((o) => o.prix)))}`;
+  return p.prix ? `${p.aPartir ? 'À partir de ' : ''}${formatPrix(p.prix)}` : '';
+};
 
 /* Visuels publiés sur Facebook et Instagram (dossier img/reseaux), chacun relié à sa publication. */
 const RESEAUX = [
