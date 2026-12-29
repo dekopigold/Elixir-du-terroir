@@ -56,7 +56,6 @@
         <p>${echapper(p.texte)}</p>
         ${choixFormat(p, i)}
         <div class="product-foot">${commande(p)}</div>
-        <a class="btn-lien v-question" data-wa="${echapper(`Bonjour Élixir du Terroir, j'ai une question sur ${p.nom}${p.format ? ` (${p.format})` : ''} avant de commander.`)}" href="https://wa.me/${SITE.whatsapp}">Une question sur ce produit ?</a>
       </div>
     </article>`).join('');
 

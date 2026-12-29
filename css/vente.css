@@ -205,9 +205,6 @@
 .v-confiance li { display: flex; align-items: center; gap: 8px; font-size: .875rem; color: var(--vert); font-weight: 500; }
 .v-confiance svg { width: 18px; height: 18px; flex: none; color: var(--vert); }
 
-/* Lien « Une question sur ce produit ? » sous chaque carte */
-.v-question { align-self: flex-start; margin-top: 4px; font-size: .875rem; min-height: 44px; display: inline-flex; align-items: center; }
-
 /* ── Vu sur TikTok ── */
 .v-videos { background: var(--bordeaux-fonce); color: var(--creme); }
 .v-videos .eyebrow { color: #F2C2C9; }
