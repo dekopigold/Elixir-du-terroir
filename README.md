@@ -9,7 +9,7 @@ Site vitrine d'**Élixir du Terroir**, herboristerie traditionnelle à Zanguéra
 ## Ce que fait le site
 
 - Présente la marque, la fondatrice et la boutique de Zanguéra
-- Montre les préparations (Le Fruit Désir, VIRILIS, Mélange Spécial, Antibiox, plantes au détail), avec commande par WhatsApp et message prérempli
+- Montre les préparations (Le Fruit du Désir, VIRILIS, Mélange Spécial, Antibiox, plantes au détail), avec commande par WhatsApp et message prérempli
 - Affiche les visuels publiés sur Facebook et Instagram, avec les liens vers les trois réseaux
 - Regroupe les astuces TikTok en **fiches plantes** filtrables, avec la vidéo lisible sur place
 - Reprend la série « À la source » (villages, marché d'Akodésséwa) épisode par épisode
@@ -26,6 +26,7 @@ Presque tout se change dans **`js/data.js`**, sans toucher au reste :
 | Ajouter un épisode « À la source » | `EPISODES` |
 | Changer les visuels « Sur nos réseaux » | `RESEAUX` (image dans `img/reseaux/`, lien vers la publication) |
 | Ajouter les photos | déposer le fichier dans `img/`, puis renseigner `SITE.photos` |
+| Ajouter la photo d'un produit ou d'un kit | déposer le fichier dans `img/produits/`, puis remplacer `image: null` par son chemin dans `PRODUITS` |
 | Changer le numéro WhatsApp | `SITE.whatsapp` (et les liens `wa.me` de `index.html`) |
 
 Les textes fixes (fondatrice, boutique, FAQ) sont dans `index.html`.
