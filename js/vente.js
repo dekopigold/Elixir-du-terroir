@@ -40,35 +40,27 @@
     <button class="btn btn-wa btn-sm" type="button" data-ajouter>${ICONE('i-panier')}<span>Ajouter<span class="v-long"> au panier</span></span></button>
     <div class="v-qte" data-qte hidden>
       <button type="button" data-moins aria-label="Retirer un ${echapper(p.nom)}">−</button>
-      <span aria-live="polite"><b data-n>0</b> au panier</span>
+      <span aria-live="polite"><b data-n>0</b><span class="v-long"> au panier</span></span>
       <button type="button" data-plus aria-label="Ajouter un ${echapper(p.nom)}">+</button>
     </div>`;
 
-  /* ── Préparations décrites (« texte ») : grandes cartes, best-seller en premier ── */
-  document.getElementById('vente-produits').innerHTML = PRODUITS_TRIES.filter(({ p }) => p.texte).map(({ p, i }) => `
-    <article class="product" id="vente-produit-${i + 1}" data-produit="${i}">
-      ${p.image ? `<div class="product-visual photo" style="--img:url('${new URL(p.image, document.baseURI).href}')">
-        <img src="${p.image}" alt="${echapper(p.nom)}" loading="lazy" decoding="async"></div>` : photoProduit({ ...p, meilleur: false })}
-      <div class="product-body">
-        <span class="chip" data-cat="${echapper(p.categorie)}">${echapper(p.categorie)}</span>
-        <h3>${echapper(p.nom)}</h3>
-        ${p.format ? `<p class="format">${echapper(p.format)}</p>` : ''}
-        <p>${echapper(p.texte)}</p>
-        ${choixFormat(p, i)}
-        <div class="product-foot">${commande(p)}</div>
-      </div>
-    </article>`).join('');
-
-  /* ── Autres produits, atikédi, puis traitements et kits : listes compactes ── */
-  const ligne = ({ p, i }) => `
-    <li class="v-ligne" id="vente-produit-${i + 1}" data-produit="${i}">
+  /* ── Même grille et même ordre que l'accueil : produits, atikédi, puis traitements et kits.
+     Le texte complet (« texte ») se déplie dans la carte, avec le format et les précautions. ── */
+  const carte = ({ p, i }) => `
+    <article class="p-mini" id="vente-produit-${i + 1}" data-produit="${i}">
       ${photoProduit(p)}
-      <div class="v-ligne-nom"><h4>${echapper(p.nom)}</h4>${p.note ? `<p>${echapper(p.note)}</p>` : ''}${choixFormat(p, i)}</div>
-      <div class="v-ligne-pied">${commande(p)}</div>
-    </li>`;
-  document.getElementById('vente-autres').innerHTML = PRODUITS_TRIES.filter(({ p }) => !p.texte && !p.kit && !p.atikedi).map(ligne).join('');
-  document.getElementById('vente-atikedi').innerHTML = PRODUITS_TRIES.filter(({ p }) => p.atikedi).map(ligne).join('');
-  document.getElementById('vente-kits').innerHTML = PRODUITS_TRIES.filter(({ p }) => p.kit).map(ligne).join('');
+      <div class="p-mini-corps">
+        <h4>${echapper(p.nom)}</h4>
+        ${p.note || p.meilleur ? `<p class="p-note">${echapper(p.note || p.texte)}</p>` : ''}
+        ${p.texte && !p.meilleur ? `<details class="p-details"><summary>Détails et précautions</summary>${p.format ? `<p><strong>${echapper(p.format)}</strong></p>` : ''}<p>${echapper(p.texte)}</p></details>` : ''}
+        ${choixFormat(p, i)}
+        ${commande(p)}
+      </div>
+    </article>`;
+  const remplir = (id, garder) => { document.getElementById(id).innerHTML = PRODUITS_TRIES.filter(({ p }) => garder(p)).map(carte).join(''); };
+  remplir('vente-produits', (p) => !p.kit && !p.atikedi);
+  remplir('vente-atikedi', (p) => p.atikedi);
+  remplir('vente-kits', (p) => p.kit);
   const blocs = [...document.querySelectorAll('[data-produit]')];
   const cleDuBloc = (bloc) => {
     const choisi = bloc.querySelector('.v-formats input:checked');

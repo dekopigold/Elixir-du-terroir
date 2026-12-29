@@ -56,6 +56,7 @@ const PRODUITS = [
   {
     nom: 'Mélange Spécial',
     format: 'Écorces et racines, avec alcool',
+    note: "Contient de l'alcool.",
     categorie: 'Préparation maison',
     texte: "Préparé à Lomé avec des écorces et des racines. Contient de l'alcool : déconseillé aux enfants, aux femmes enceintes, aux conducteurs et aux personnes sous traitement. Mode d'emploi indiqué sur l'étiquette.",
     prix: 10000,
