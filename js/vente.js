@@ -6,49 +6,80 @@
   const waLien = (message) => `https://wa.me/${SITE.whatsapp}?text=${encodeURIComponent(message)}`;
   const echapper = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
   const ICONE = (id) => `<svg aria-hidden="true"><use href="#${id}"/></svg>`;
-  /* Prix écrit en texte dans data.js (ex. '10 000 F') : on garde les chiffres pour le total. null = prix sur WhatsApp. */
-  const prixNombre = (p) => (p.prix ? Number(String(p.prix).replace(/\D/g, '')) || null : null);
-  const formatF = (n) => `${new Intl.NumberFormat('fr-FR').format(n)} F`;
   const formatVues = (n) => new Intl.NumberFormat('fr-FR', { notation: 'compact', maximumFractionDigits: 1 }).format(n);
 
-  /* ── Panier : { indexProduit: quantité }, gardé dans le navigateur s'il le permet ── */
-  const CLE = 'elixir-panier';
+  /* ── Articles : un par produit, ou un par format (« options »). Clé stable tirée du nom, pas de la position dans la liste. ── */
+  const cle = (nom) => nom.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-');
+  const ARTICLES = {};
+  PRODUITS.forEach((p) => {
+    (p.options || [null]).forEach((o) => {
+      ARTICLES[cle(p.nom) + (o ? `_${o.id}` : '')] = {
+        p, nom: p.nom, detail: [p.format, o && o.nom].filter(Boolean).join(', '), prix: (o ? o.prix : p.prix) || null, aPartir: !!p.aPartir,
+      };
+    });
+  });
+  const montant = (a, q) => (a.prix ? `${a.aPartir ? 'à partir de ' : ''}${formatPrix(a.prix * q)}` : 'prix sur WhatsApp');
+
+  /* ── Panier : { clé d'article: quantité }, gardé dans le navigateur s'il le permet ── */
+  const CLE = 'elixir-panier-2';
   let panier = {};
   try { panier = JSON.parse(localStorage.getItem(CLE)) || {}; } catch (e) { panier = {}; }
-  Object.keys(panier).forEach((i) => { if (!PRODUITS[i] || !(panier[i] > 0)) delete panier[i]; });
+  Object.keys(panier).forEach((k) => { if (!Object.hasOwn(ARTICLES, k) || !(panier[k] > 0)) delete panier[k]; });
   const sauver = () => { try { localStorage.setItem(CLE, JSON.stringify(panier)); } catch (e) { /* navigation privée : le panier vit le temps de la page */ } };
   const nbArticles = () => Object.values(panier).reduce((a, b) => a + b, 0);
 
-  function changer(i, delta) {
-    const q = Math.max(0, Math.min(20, (panier[i] || 0) + delta));
-    if (q) panier[i] = q; else delete panier[i];
+  function changer(k, delta) {
+    const q = Math.max(0, Math.min(20, (panier[k] || 0) + delta));
+    if (q) panier[k] = q; else delete panier[k];
     sauver();
     afficher();
   }
 
-  /* ── Préparations ── */
-  const liste = document.getElementById('vente-produits');
-  liste.innerHTML = PRODUITS.map((p, i) => `
+  /* ── Choix du format, prix et boutons du panier : les mêmes sur les cartes et dans les listes ── */
+  const choixFormat = (p, i) => (p.options ? `
+    <fieldset class="v-formats"><legend class="v-cache">Format de ${echapper(p.nom)}</legend>${p.options.map((o, n) => `
+      <label><input type="radio" name="format-${i}" value="${cle(p.nom)}_${o.id}"${n === 0 ? ' checked' : ''}><span>${echapper(o.nom)}</span></label>`).join('')}
+    </fieldset>` : '');
+  const commande = (p) => `
+    <span class="price" data-prix></span>
+    <button class="btn btn-wa btn-sm" type="button" data-ajouter>${ICONE('i-panier')}<span>Ajouter<span class="v-long"> au panier</span></span></button>
+    <div class="v-qte" data-qte hidden>
+      <button type="button" data-moins aria-label="Retirer un ${echapper(p.nom)}">−</button>
+      <span aria-live="polite"><b data-n>0</b> au panier</span>
+      <button type="button" data-plus aria-label="Ajouter un ${echapper(p.nom)}">+</button>
+    </div>`;
+
+  /* ── Préparations avec photo : cartes ── */
+  const numerotes = PRODUITS.map((p, i) => ({ p, i }));
+  document.getElementById('vente-produits').innerHTML = numerotes.filter(({ p }) => p.image).map(({ p, i }) => `
     <article class="product" id="vente-produit-${i + 1}" data-produit="${i}">
-      ${p.image ? `<div class="product-visual photo" style="--img:url('${new URL(p.image, document.baseURI).href}')">
-        <img src="${p.image}" alt="${echapper(p.nom)}" loading="lazy" decoding="async"></div>` : ''}
+      <div class="product-visual photo" style="--img:url('${new URL(p.image, document.baseURI).href}')">
+        <img src="${p.image}" alt="${echapper(p.nom)}" loading="lazy" decoding="async"></div>
       <div class="product-body">
         <span class="chip" data-cat="${echapper(p.categorie)}">${echapper(p.categorie)}</span>
         <h3>${echapper(p.nom)}</h3>
         <p class="format">${echapper(p.format)}</p>
         <p>${echapper(p.texte)}</p>
-        <div class="product-foot">
-          <span class="price">${p.prix ? echapper(p.prix) : 'Prix sur WhatsApp'}</span>
-          <button class="btn btn-wa btn-sm" type="button" data-ajouter="${i}">${ICONE('i-panier')}Ajouter au panier</button>
-          <div class="v-qte" data-qte="${i}" hidden>
-            <button type="button" data-moins="${i}" aria-label="Retirer un ${echapper(p.nom)}">−</button>
-            <span aria-live="polite"><b data-n>0</b> au panier</span>
-            <button type="button" data-plus="${i}" aria-label="Ajouter un ${echapper(p.nom)}">+</button>
-          </div>
-        </div>
+        ${choixFormat(p, i)}
+        <div class="product-foot">${commande(p)}</div>
         <a class="btn-lien v-question" data-wa="${echapper(`Bonjour Élixir du Terroir, j'ai une question sur ${p.nom} (${p.format}) avant de commander.`)}" href="https://wa.me/${SITE.whatsapp}">Une question sur ce produit ?</a>
       </div>
     </article>`).join('');
+
+  /* ── Produits sans photo, puis traitements et kits : listes compactes ── */
+  const ligne = ({ p, i }) => `
+    <li class="v-ligne" id="vente-produit-${i + 1}" data-produit="${i}">
+      <div class="v-ligne-nom"><h4>${echapper(p.nom)}</h4>${p.note ? `<p>${echapper(p.note)}</p>` : ''}${choixFormat(p, i)}</div>
+      <div class="v-ligne-pied">${commande(p)}</div>
+    </li>`;
+  document.getElementById('vente-autres').innerHTML = numerotes.filter(({ p }) => !p.image && !p.kit).map(ligne).join('');
+  document.getElementById('vente-kits').innerHTML = numerotes.filter(({ p }) => p.kit).map(ligne).join('');
+  const blocs = [...document.querySelectorAll('[data-produit]')];
+  const cleDuBloc = (bloc) => {
+    const choisi = bloc.querySelector('.v-formats input:checked');
+    return choisi ? choisi.value : cle(PRODUITS[bloc.dataset.produit].nom);
+  };
+  document.addEventListener('change', (e) => { if (e.target.closest('.v-formats')) afficher(); });
 
   /* ── Vu sur TikTok : les 4 vidéos les plus vues ── */
   const blocVideos = document.getElementById('vente-videos');
@@ -151,28 +182,28 @@
   }
 
   function message() {
-    const lignes = Object.entries(panier).map(([i, q]) => {
-      const p = PRODUITS[i], n = prixNombre(p);
-      return `- ${q} × ${p.nom} (${p.format})${n ? ` : ${formatF(n * q)}` : ''}`;
+    const lignes = Object.entries(panier).map(([k, q]) => {
+      const a = ARTICLES[k];
+      return `- ${q} × ${a.nom}${a.detail ? ` (${a.detail})` : ''}${a.prix ? ` : ${montant(a, q)}` : ''}`;
     });
     const total = totalConnu();
     const lieu = ville.value.trim();
     return [
       "Bonjour Élixir du Terroir, je souhaite commander :",
       ...lignes,
-      ...(total ? [`Total produits : ${formatF(total)}`] : []),
+      ...(total ? [`Total produits : ${total}`] : []),
       ...(lieu ? [`Livraison : ${lieu}`] : []),
       ...(position ? [`Ma position : https://maps.google.com/?q=${position.lat},${position.lng} (à ${position.precision} m près)`] : []),
       '',
-      "Pouvez-vous me confirmer le prix, la livraison et les précautions ? Je paierai par Yas, Flooz ou en espèces.",
+      "Pouvez-vous me confirmer la commande, la livraison et les précautions ? Je paierai par Yas, Flooz ou en espèces.",
     ].join('\n');
   }
 
-  /* Total seulement si chaque produit du panier a un prix écrit dans data.js */
+  /* Total en texte, seulement si chaque article du panier a un prix ; « à partir de » si l'un d'eux est un minimum */
   function totalConnu() {
-    const e = Object.entries(panier);
-    if (!e.length || e.some(([i]) => !prixNombre(PRODUITS[i]))) return null;
-    return e.reduce((t, [i, q]) => t + prixNombre(PRODUITS[i]) * q, 0);
+    const e = Object.entries(panier).map(([k, q]) => [ARTICLES[k], q]);
+    if (!e.length || e.some(([a]) => !a.prix)) return null;
+    return `${e.some(([a]) => a.aPartir) ? 'à partir de ' : ''}${formatPrix(e.reduce((t, [a, q]) => t + a.prix * q, 0))}`;
   }
 
   function afficher() {
@@ -182,23 +213,24 @@
     document.querySelector('[data-barre-wa]').hidden = n > 0;
     document.querySelector('[data-barre-panier]').hidden = n === 0;
 
-    PRODUITS.forEach((p, i) => {
-      const q = panier[i] || 0;
-      liste.querySelector(`[data-ajouter="${i}"]`).hidden = q > 0;
-      const bloc = liste.querySelector(`[data-qte="${i}"]`);
-      bloc.hidden = q === 0;
+    blocs.forEach((bloc) => {
+      const k = cleDuBloc(bloc), q = panier[k] || 0, prix = montant(ARTICLES[k], 1);
+      bloc.querySelector('[data-prix]').textContent = prix[0].toUpperCase() + prix.slice(1);
+      ['ajouter', 'moins', 'plus'].forEach((a) => { bloc.querySelector(`[data-${a}]`).dataset[a] = k; });
+      bloc.querySelector('[data-ajouter]').hidden = q > 0;
+      bloc.querySelector('[data-qte]').hidden = q === 0;
       bloc.querySelector('[data-n]').textContent = q;
     });
 
-    ul.innerHTML = Object.entries(panier).map(([i, q]) => {
-      const p = PRODUITS[i], prix = prixNombre(p);
+    ul.innerHTML = Object.entries(panier).map(([k, q]) => {
+      const a = ARTICLES[k], nom = echapper(a.nom + (a.detail ? `, ${a.detail}` : ''));
       return `<li>
-        ${p.image ? `<img src="${p.image}" alt="" width="56" height="56">` : '<span class="v-sans-img"></span>'}
-        <div class="v-panier-info"><strong>${echapper(p.nom)}</strong><small>${echapper(p.format)} · ${prix ? formatF(prix * q) : 'prix sur WhatsApp'}</small></div>
+        ${a.p.image ? `<img src="${a.p.image}" alt="" width="56" height="56">` : `<span class="v-sans-img">${ICONE('i-leaf2')}</span>`}
+        <div class="v-panier-info"><strong>${echapper(a.nom)}</strong><small>${a.detail ? `${echapper(a.detail)} · ` : ''}${montant(a, q)}</small></div>
         <div class="v-qte">
-          <button type="button" data-moins="${i}" aria-label="Retirer un ${echapper(p.nom)}">−</button>
+          <button type="button" data-moins="${k}" aria-label="Retirer un ${nom}">−</button>
           <b>${q}</b>
-          <button type="button" data-plus="${i}" aria-label="Ajouter un ${echapper(p.nom)}">+</button>
+          <button type="button" data-plus="${k}" aria-label="Ajouter un ${nom}">+</button>
         </div>
       </li>`;
     }).join('');
@@ -206,7 +238,7 @@
     dlg.querySelector('[data-vider]').hidden = n === 0;
     const total = totalConnu(), boite = dlg.querySelector('[data-total]');
     boite.hidden = !n;
-    boite.innerHTML = total ? `<span>Total produits</span><strong>${formatF(total)}</strong>` : `<span>${n} article(s)</span><strong>Prix confirmé sur WhatsApp</strong>`;
+    boite.innerHTML = total ? `<span>Total produits</span><strong>${total}</strong>` : `<span>${n} article(s)</span><strong>Prix confirmé sur WhatsApp</strong>`;
     envoyer.setAttribute('aria-disabled', String(n === 0));
     envoyer.href = n ? waLien(message()) : '#';
   }
@@ -216,10 +248,10 @@
     const b = e.target.closest('[data-ajouter], [data-plus], [data-moins], .v-ouvrir-panier, [data-fermer], [data-vider]');
     if (!b) return;
     if (b.dataset.ajouter !== undefined) {
-      changer(b.dataset.ajouter, 1);
-      annoncer(PRODUITS[b.dataset.ajouter].nom);
-      const nouveau = liste.querySelector(`[data-qte="${b.dataset.ajouter}"] [data-plus]`);
-      if (nouveau) nouveau.focus();
+      const k = b.dataset.ajouter, bloc = b.closest('[data-produit]');
+      changer(k, 1);
+      annoncer(ARTICLES[k].nom);
+      bloc.querySelector('[data-plus]').focus();
       document.querySelectorAll('.v-ouvrir-panier').forEach((x) => { x.classList.remove('rebond'); void x.offsetWidth; x.classList.add('rebond'); });
     } else if (b.dataset.plus !== undefined) changer(b.dataset.plus, 1);
     else if (b.dataset.moins !== undefined) changer(b.dataset.moins, -1);

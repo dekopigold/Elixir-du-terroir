@@ -89,7 +89,7 @@ document.getElementById('produits-liste').innerHTML = PRODUITS_ACCUEIL.map((p, i
       <h3>${echapper(p.nom)}${p.nomAConfirmer ? ' <span class="tbc">nom à confirmer</span>' : ''}</h3>
       <p class="format">${echapper(p.format)}</p>
       <div class="product-foot">
-        ${p.prix ? `<span class="price">${echapper(p.prix)}</span>` : ''}
+        ${prixAffiche(p) ? `<span class="price">${echapper(prixAffiche(p))}</span>` : ''}
         <a class="btn btn-bordeaux btn-sm" href="vente.html#vente-produit-${PRODUITS.indexOf(p) + 1}">Passer une commande</a>
       </div>
     </div>

@@ -21,7 +21,7 @@ Presque tout se change dans **`js/data.js`**, sans toucher au reste :
 
 | Pour… | Modifier |
 |---|---|
-| Ajouter ou changer un produit, un prix | `PRODUITS` (mettre le prix en texte, ex. `'10 000 F'`) |
+| Ajouter ou changer un produit, un prix | `PRODUITS` (`prix` : un nombre, ex. `10000` ; `options` pour plusieurs formats ; `kit: true` pour les traitements et kits) |
 | Ajouter une fiche plante | `PLANTES` : l'`id` est la fin de l'URL de la vidéo TikTok ; enregistrer sa miniature dans `img/videos/<id>.jpg` |
 | Ajouter un épisode « À la source » | `EPISODES` |
 | Changer les visuels « Sur nos réseaux » | `RESEAUX` (image dans `img/reseaux/`, lien vers la publication) |
@@ -34,7 +34,8 @@ Les textes fixes (fondatrice, boutique, FAQ) sont dans `index.html`.
 
 - [ ] Nom de famille de la fondatrice (le site dit « Marie », corrigé le 29/12/2026) et quelques lignes sur son parcours ; les mentions légales gardent « nom et prénom à confirmer »
 - [ ] Repère précis de la boutique à Zanguéra (rue, point de repère) : Pierre a donné « Zanguéra » comme adresse le 24/11/2026, le site n'a donc pas de plan
-- [ ] Prix des produits (reçus sur WhatsApp, le site écrit « Prix sur WhatsApp »), et le nom du flacon rouge à étiquette blanche « Traitement… » vu sur les photos
+- [x] Prix des produits, traitements et kits : affiches de la cliente du 29/12/2026, dans `PRODUITS`
+- [ ] Le nom du flacon rouge à étiquette blanche « Traitement… » vu sur les photos
 - [ ] Tarif de livraison (le site dit « livraison partout, écrivez-nous pour le tarif »)
 - [x] Rendez-vous du mardi au samedi de 9h30 à 20h, livraisons le lundi (notes du 29/12/2026) ; moyens de paiement (Yas, Flooz, espèces), donnés le 24/11/2026
 - [ ] Logo en haute définition (SVG ou PNG transparent) : le site utilise pour l'instant le logo détouré d'un visuel TikTok (`img/logo-vert.png` pour fond clair, `img/logo-blanc.png` pour fond foncé, `img/favicon.png`)
