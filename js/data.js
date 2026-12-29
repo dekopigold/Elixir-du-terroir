@@ -23,6 +23,7 @@ const SITE = {
    « meilleur » : true pour le best-seller, affiché en premier avec un badge (« Antibiotiques », Pierre, 29/12/2026).
    « image: null » : l'emplacement affiche « Photo à venir ».
    « prix » : nombre en FCFA (null = « Prix sur WhatsApp »). « options » : plusieurs formats, chacun avec son prix.
+   « atikedi » : true range le produit dans la rubrique « Atikédi ».
    « kit » : true range le produit dans « Traitements et kits ». Le nom sert à garder le panier du client : ne pas le changer sans raison. */
 const PRODUITS = [
   {
@@ -87,12 +88,12 @@ const PRODUITS = [
   { nom: 'Miel', image: null, prix: 3000 },
   { nom: 'Suppo pour la hanche', image: null, prix: 5000 },
   { nom: 'Ovule pour les femmes', image: null, prix: 3000 },
-  /* Atikedi (Pierre, 29/12/2026) : prix différents selon la carafe, pas encore donnés. Écrire le montant dans « prix » dès qu'il est connu.
+  /* Atikédi (Pierre, 29/12/2026) : prix différents selon la carafe, pas encore donnés. Écrire le montant dans « prix » dès qu'il est connu.
      Photos : publication TikTok 7719198978327203080. */
-  { nom: 'Atikedi, carafe haute', image: 'img/produits/atikedi-carafe-haute.jpg', prix: null, note: 'Carafe en verre, bouchon en liège.' },
-  { nom: 'Atikedi, carafe ronde', image: 'img/produits/atikedi-carafe-ronde.jpg', prix: null, note: 'Carafe en verre, bouchon en liège.' },
-  { nom: 'Atikedi, bocal strié', image: 'img/produits/atikedi-bocal-strie.jpg', prix: null, note: 'Bocal en verre avec robinet.' },
-  { nom: 'Atikedi, bocal à anse', image: 'img/produits/atikedi-bocal-anse.jpg', prix: null, note: 'Bocal en verre avec anse et robinet.' },
+  { atikedi: true, nom: 'Atikédi, carafe haute', image: 'img/produits/atikedi-carafe-haute.jpg', prix: null, note: 'Carafe en verre, bouchon en liège.' },
+  { atikedi: true, nom: 'Atikédi, carafe ronde', image: 'img/produits/atikedi-carafe-ronde.jpg', prix: null, note: 'Carafe en verre, bouchon en liège.' },
+  { atikedi: true, nom: 'Atikédi, bocal strié', image: 'img/produits/atikedi-bocal-strie.jpg', prix: null, note: 'Bocal en verre avec robinet.' },
+  { atikedi: true, nom: 'Atikédi, bocal à anse', image: 'img/produits/atikedi-bocal-anse.jpg', prix: null, note: 'Bocal en verre avec anse et robinet.' },
   /* Affiche « Traitements & kits » (29/12/2026). « aPartir » : le prix affiché est un minimum. */
   { nom: "Érection molle", kit: true, image: null, prix: 15000, aPartir: true },
   { nom: "Traitement complet de la faiblesse sexuelle", kit: true, image: null, prix: 30000, aPartir: true },
