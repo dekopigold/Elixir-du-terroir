@@ -15,7 +15,8 @@ const SITE = {
   },
 };
 
-/* « image » : photo du produit, découpée dans les visuels Facebook et TikTok de la marque (à remplacer par de vraies photos produit).
+/* « image » : photo du produit. Le 29/12/2026, Pierre a fait retirer les anciennes sauf Antibiox ; Erexium, Grow Max et Thé Sensia viennent de
+   l'affiche en couverture de la vidéo TikTok épinglée 7691434409148321045 (noms lus sur les étiquettes).
    Les descriptions reprennent les étiquettes et les publications de la marque.
    Sans image, le site dessine une bouteille à partir de « visuel ».
    « nomAConfirmer » : true ajoute la mention « nom à confirmer ».
@@ -30,7 +31,7 @@ const PRODUITS = [
     categorie: 'Bien-être féminin',
     texte: "Préparation traditionnelle à base de plantes, proposée comme accompagnement bien-être. Ce n'est pas un médicament et aucun résultat n'est garanti. Mode d'emploi et précautions expliqués sur WhatsApp.",
     prix: 8000,
-    image: 'img/produits/fruit-desir.jpg',
+    image: null,
     visuel: { type: 'liquide', liquide: '#6E1A26', etiquette: '#8C2333', bouchon: '#6FA35A', lignes: ['Le Fruit', 'du Désir'] },
   },
   {
@@ -39,7 +40,7 @@ const PRODUITS = [
     categorie: 'Bien-être féminin',
     texte: "La même recette en écorces séchées, à préparer chez vous en suivant nos indications. Pas un médicament.",
     prix: 15000,
-    image: 'img/produits/fruit-desir-ecorces.jpg',
+    image: null,
     visuel: { type: 'ecorces', etiquette: '#8C2333', bouchon: '#6FA35A', lignes: ['Le Fruit', 'du Désir'] },
   },
   {
@@ -48,7 +49,7 @@ const PRODUITS = [
     categorie: 'Bien-être intime',
     texte: "Préparation traditionnelle sans alcool, à base de plantes et de racines, proposée pour le bien-être intime. Ce n'est pas un médicament et aucun effet n'est garanti. Déconseillée sans avis médical en cas de traitement ou de maladie du cœur.",
     prix: 5000,
-    image: 'img/produits/virilis.jpg',
+    image: null,
     visuel: { type: 'liquide', liquide: '#7A4A2A', etiquette: '#4C7A3C', bouchon: '#6FA35A', lignes: ['VIRILIS'] },
   },
   {
@@ -57,7 +58,7 @@ const PRODUITS = [
     categorie: 'Préparation maison',
     texte: "Préparé à Lomé avec des écorces et des racines. Contient de l'alcool : déconseillé aux enfants, aux femmes enceintes, aux conducteurs et aux personnes sous traitement. Mode d'emploi indiqué sur l'étiquette.",
     prix: 10000,
-    image: 'img/produits/melange-special.jpg',
+    image: null,
     visuel: { type: 'ecorces', etiquette: '#F4EEE4', texteEtiquette: '#8C2333', bouchon: '#D9602B', lignes: ['Mélange', 'Spécial'] },
   },
   {
@@ -74,13 +75,13 @@ const PRODUITS = [
   { nom: 'Hémorroïdes', image: null, prix: 8000 },
   { nom: 'Perle intime', image: null, prix: 5000 },
   { nom: 'Perle intime, écorces', image: null, prix: 10000 },
-  { nom: 'Erexium', image: null, options: [{ id: 'G', nom: 'Grand format', prix: 12000 }, { id: 'P', nom: 'Petit format', prix: 5000 }] },
+  { nom: 'Erexium', image: 'img/produits/erexium.jpg', options: [{ id: 'G', nom: 'Grand format', prix: 12000 }, { id: 'P', nom: 'Petit format', prix: 5000 }] },
   { nom: 'Galanga', image: null, options: [{ id: 'G', nom: 'Grand format', prix: 20000 }, { id: 'P', nom: 'Petit format', prix: 10000 }] },
   { nom: 'Baume', image: null, options: [{ id: 'G', nom: 'Grand format', prix: 7500 }, { id: 'P', nom: 'Petit format', prix: 3500 }] },
-  { nom: 'Grow Max', image: null, options: [{ id: 'G', nom: 'Grand format', prix: 20000 }, { id: 'P', nom: 'Petit format', prix: 15000 }] },
+  { nom: 'Grow Max', image: 'img/produits/grow-max.jpg', options: [{ id: 'G', nom: 'Grand format', prix: 20000 }, { id: 'P', nom: 'Petit format', prix: 15000 }] },
   { nom: 'Calcium', image: null, prix: 7500 },
   { nom: 'Thé équilibre vital', image: null, prix: 3500 },
-  { nom: 'Thé Sensia', image: null, prix: 7000 },
+  { nom: 'Thé Sensia', image: 'img/produits/the-sensia.jpg', prix: 7000 },
   { nom: 'Sinusite', image: null, prix: 2500 },
   { nom: 'Poudre de moringa', image: null, prix: 2000 },
   { nom: 'Miel', image: null, prix: 3000 },
