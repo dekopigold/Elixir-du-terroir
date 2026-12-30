@@ -52,6 +52,9 @@ function bouteille({ type = 'liquide', liquide = '#6E1A26', etiquette = '#8C2333
 document.querySelectorAll('[data-photo]').forEach((cadre) => {
   const chemin = SITE.photos[cadre.dataset.photo];
   if (!chemin) return;
+  /* Photo déjà dans la page (haut de l'accueil, pour que rien ne bouge au chargement) : on ne change que le fichier si besoin */
+  const deja = cadre.querySelector('img');
+  if (deja) { if (deja.getAttribute('src') !== chemin) deja.src = chemin; return; }
   const img = new Image();
   img.alt = cadre.dataset.alt;
   img.onload = () => cadre.classList.add('has-photo');
