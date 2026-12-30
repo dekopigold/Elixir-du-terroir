@@ -10,7 +10,7 @@ const SITE = {
   /* Photos : déposer le fichier dans img/ puis indiquer son chemin, ex. 'img/fondatrice.jpg'.
      Tant que c'est null, le site affiche l'illustration. */
   photos: {
-    accueil: 'img/fondatrice.jpg',   // photo de profil TikTok (1080 × 1080), à remplacer par l'original
+    accueil: 'img/fondatrice.webp',   // photo de profil TikTok (1080 × 1080), à remplacer par l'original
     portrait: 'img/reseaux/p2.jpg',  // format portrait 4:5, pour « Derrière la marque » (visuel Instagram « La nature a ses secrets », choisi par Pierre le 24/11/2026)
   },
 };
@@ -70,7 +70,7 @@ const PRODUITS = [
     categorie: 'Confort urinaire',
     texte: "Poudre de plantes traditionnellement utilisées pour le confort urinaire. Ce n'est ni un antibiotique ni un traitement : en cas de brûlures, de fièvre ou de douleurs, consultez un médecin.",
     options: [{ id: 'G', nom: 'Grand format', prix: 12000 }, { id: 'P', nom: 'Petit format', prix: 5000 }],
-    image: 'img/produits/antibiox.jpg',
+    image: 'img/produits/antibiox.webp',
     visuel: { type: 'feuilles', etiquette: '#8C2333', bouchon: '#2F8F3A', lignes: ['Antibiox'] },
   },
   /* Affiche « Nos produits » de la cliente (29/12/2026). Photo : déposer le fichier dans img/produits/, puis écrire son chemin dans « image ». */
@@ -78,13 +78,13 @@ const PRODUITS = [
   { nom: 'Hémorroïdes', image: null, prix: 8000 },
   { nom: 'Perle intime', image: null, prix: 5000 },
   { nom: 'Perle intime, écorces', image: null, prix: 10000 },
-  { nom: 'Erexium', image: 'img/produits/erexium.jpg', options: [{ id: 'G', nom: 'Grand format', prix: 12000 }, { id: 'P', nom: 'Petit format', prix: 5000 }] },
+  { nom: 'Erexium', image: 'img/produits/erexium.webp', options: [{ id: 'G', nom: 'Grand format', prix: 12000 }, { id: 'P', nom: 'Petit format', prix: 5000 }] },
   { nom: 'Galanga', image: null, options: [{ id: 'G', nom: 'Grand format', prix: 20000 }, { id: 'P', nom: 'Petit format', prix: 10000 }] },
   { nom: 'Baume', image: null, options: [{ id: 'G', nom: 'Grand format', prix: 7500 }, { id: 'P', nom: 'Petit format', prix: 3500 }] },
-  { nom: 'Grow Max', image: 'img/produits/grow-max.jpg', options: [{ id: 'G', nom: 'Grand format', prix: 20000 }, { id: 'P', nom: 'Petit format', prix: 15000 }] },
+  { nom: 'Grow Max', image: 'img/produits/grow-max.webp', options: [{ id: 'G', nom: 'Grand format', prix: 20000 }, { id: 'P', nom: 'Petit format', prix: 15000 }] },
   { nom: 'Calcium', image: null, prix: 7500 },
   { nom: 'Thé équilibre vital', image: null, prix: 3500 },
-  { nom: 'Thé Sensia', image: 'img/produits/the-sensia.jpg', prix: 7000 },
+  { nom: 'Thé Sensia', image: 'img/produits/the-sensia.webp', prix: 7000 },
   { nom: 'Sinusite', image: null, prix: 2500 },
   { nom: 'Poudre de moringa', image: null, prix: 2000 },
   { nom: 'Miel', image: null, prix: 3000 },
@@ -92,10 +92,10 @@ const PRODUITS = [
   { nom: 'Ovule pour les femmes', image: null, prix: 3000 },
   /* Atikédi (Pierre, 29/12/2026) : prix différents selon le modèle. Bocal à anse : 25 000 F avec l'alcool (Pierre, 30/12/2026) ; les autres pas encore donnés. Écrire le montant dans « prix » dès qu'il est connu.
      Photos : publication TikTok 7719198978327203080. */
-  { atikedi: true, nom: 'Atikédi, carafe haute', image: 'img/produits/atikedi-carafe-haute.jpg', prix: null, note: 'Carafe en verre, bouchon en liège.' },
-  { atikedi: true, nom: 'Atikédi, carafe ronde', image: 'img/produits/atikedi-carafe-ronde.jpg', prix: null, note: 'Carafe en verre, bouchon en liège.' },
-  { atikedi: true, nom: 'Atikédi, bocal strié', image: 'img/produits/atikedi-bocal-strie.jpg', prix: null, note: 'Bocal en verre avec robinet.' },
-  { atikedi: true, nom: 'Atikédi, bocal à anse', format: 'avec alcool', image: 'img/produits/atikedi-bocal-anse.jpg', prix: 25000, note: "Bocal en verre avec anse et robinet. Contient de l'alcool." },
+  { atikedi: true, nom: 'Atikédi, carafe haute', image: 'img/produits/atikedi-carafe-haute.webp', prix: null, note: 'Carafe en verre, bouchon en liège.' },
+  { atikedi: true, nom: 'Atikédi, carafe ronde', image: 'img/produits/atikedi-carafe-ronde.webp', prix: null, note: 'Carafe en verre, bouchon en liège.' },
+  { atikedi: true, nom: 'Atikédi, bocal strié', image: 'img/produits/atikedi-bocal-strie.webp', prix: null, note: 'Bocal en verre avec robinet.' },
+  { atikedi: true, nom: 'Atikédi, bocal à anse', format: 'avec alcool', image: 'img/produits/atikedi-bocal-anse.webp', prix: 25000, note: "Bocal en verre avec anse et robinet. Contient de l'alcool." },
   /* Affiche « Traitements & kits » (29/12/2026). « aPartir » : le prix affiché est un minimum. */
   { nom: "Érection molle", kit: true, image: null, prix: 15000, aPartir: true },
   { nom: "Traitement complet de la faiblesse sexuelle", kit: true, image: null, prix: 30000, aPartir: true },

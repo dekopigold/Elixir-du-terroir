@@ -54,7 +54,7 @@ document.querySelectorAll('[data-photo]').forEach((cadre) => {
   if (!chemin) return;
   /* Photo déjà dans la page (haut de l'accueil, pour que rien ne bouge au chargement) : on ne change que le fichier si besoin */
   const deja = cadre.querySelector('img');
-  if (deja) { if (deja.getAttribute('src') !== chemin) deja.src = chemin; return; }
+  if (deja) { if (deja.getAttribute('src') !== chemin) { deja.removeAttribute('srcset'); deja.src = chemin; } return; }
   const img = new Image();
   img.alt = cadre.dataset.alt;
   img.onload = () => cadre.classList.add('has-photo');
