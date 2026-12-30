@@ -564,6 +564,7 @@ section { padding: 72px 0; }
 .faq summary::after { content: '+'; flex: none; font-size: 1.5rem; font-weight: 400; line-height: 1; color: var(--bordeaux); transition: transform .18s var(--ease); }
 .faq details[open] summary::after { transform: rotate(45deg); }
 .faq details p { padding: 0 20px 20px; color: var(--doux); }
+.faq details p + p { margin-top: -8px; }
 
 /* ── Pied de page ────────────────────────────────────────── */
 .site-footer { background: var(--vert); color: var(--vert-clair); padding: 56px 0 104px; border-top: 4px solid var(--bordeaux); }
@@ -700,12 +701,18 @@ section { padding: 72px 0; }
   .arch-caption { bottom: 14px; max-width: calc(100% - 28px); white-space: normal; text-align: center; line-height: 1.35; padding: 8px 16px; box-shadow: 0 8px 20px -12px rgba(46, 29, 18, .5); }
 }
 /* Petits téléphones : la barre de menu tient sur la largeur de l'écran. */
-@media (max-width: 389px) {
+@media (max-width: 479px) {
   .site-header .wrap { width: calc(100% - 24px); }
   .header-inner { gap: 8px; padding: 0 4px 0 12px; }
   .site-header .logo img { height: 34px; }
   .header-actions { gap: 4px; }
   .header-actions .btn-sm { padding-inline: 12px; }
+}
+@media (max-width: 359px) {
+  .site-header .logo img { height: 26px; }
+  .header-actions .btn-sm { padding-inline: 8px; }
+}
+@media (max-width: 389px) {
   .hero-stats { gap: 12px 14px; }
   .hero-stats strong { font-size: 1.5rem; }
   .hero-stats span { font-size: .8125rem; }
