@@ -1,6 +1,12 @@
 /* Élixir du Terroir — vert sapin (la tenue), rouge bordeaux (les étiquettes et les visuels « Astuce du jour »), crème et bois.
    Relecture unslop : surfaces plates, un seul accent par zone, aucune lueur, aucun grain, aucune pulsation.
    La richesse est gardée pour la photo de la fondatrice et les bouteilles. */
+/* Police hébergée avec le site. « Raleway secours » : Arial ajusté à la largeur de Raleway, affiché le temps du chargement. */
+@font-face { font-family: 'Raleway'; font-weight: 100 900; font-style: normal; font-display: swap; src: url('../fonts/raleway.woff2') format('woff2'); }
+@font-face { font-family: 'Raleway secours'; font-weight: 400; src: local('Arial'), local('ArialMT'), local('Liberation Sans'); size-adjust: 103.2%; ascent-override: 91.0%; descent-override: 22.7%; line-gap-override: 0%; }
+@font-face { font-family: 'Raleway secours'; font-weight: 500; src: local('Arial'), local('ArialMT'), local('Liberation Sans'); size-adjust: 105.1%; ascent-override: 89.5%; descent-override: 22.3%; line-gap-override: 0%; }
+@font-face { font-family: 'Raleway secours'; font-weight: 600; src: local('Arial'), local('ArialMT'), local('Liberation Sans'); size-adjust: 106.8%; ascent-override: 88.0%; descent-override: 21.9%; line-gap-override: 0%; }
+
 :root {
   --vert: #1F4A43;
   --vert-2: #2C6357;
@@ -25,9 +31,9 @@
   --wa: #167D40;       /* texte blanc dessus : 5,2:1 (AA) */
   --wa-fonce: #0F5F2F;
 
-  /* Raleway (Google Fonts), la police de greendreams.pe ; Century Gothic et Tahoma prennent le relais si elle ne charge pas. Chiffres alignés (lnum) : Raleway a des chiffres elzéviriens par défaut. */
-  --titres: 'Raleway', 'Century Gothic', Tahoma, Arial, sans-serif;
-  --sans: 'Raleway', 'Century Gothic', Tahoma, Arial, sans-serif;
+  /* Raleway, la police de greendreams.pe ; Arial prend le relais si elle ne charge pas. Chiffres alignés (lnum) : Raleway a des chiffres elzéviriens par défaut. */
+  --titres: 'Raleway', 'Raleway secours', Arial, sans-serif;
+  --sans: 'Raleway', 'Raleway secours', Arial, sans-serif;
   --rayon: 16px;
   --rayon-ctrl: 10px;
   --ombre: 0 16px 32px -20px rgba(46, 29, 18, .35);
@@ -777,3 +783,5 @@ section { padding: 72px 0; }
 .recherche ~ .v-sous-titre#nos-produits { margin-top: 32px; }
 /* Menu du téléphone : « Produits » y est déjà, on n'ajoute que Atikédi et les kits */
 html:not(.ap-bureau) .ap-deroule--plat .ap-deroule-menu li.menu-bureau { display: none; }
+/* Les cartes arrivent avec le script : la place est gardée pour que la suite de la page ne saute pas */
+.p-grille:empty { min-height: 100vh; }
