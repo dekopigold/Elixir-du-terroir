@@ -26,7 +26,7 @@ Presque tout se change dans **`js/data.js`**, sans toucher au reste :
 | Ajouter un épisode « À la source » | `EPISODES` |
 | Changer les visuels « Sur nos réseaux » | `RESEAUX` (image dans `img/reseaux/`, lien vers la publication) |
 | Ajouter les photos | déposer le fichier dans `img/`, puis renseigner `SITE.photos` |
-| Ajouter la photo d'un produit ou d'un kit | déposer le fichier dans `img/produits/`, puis remplacer `image: null` par son chemin dans `PRODUITS` |
+| Ajouter la photo d'un produit ou d'un kit | déposer le fichier dans `img/produits/` (de préférence en WebP, 600 px de large, moins de 40 Ko), puis remplacer `image: null` par son chemin dans `PRODUITS` |
 | Changer le numéro WhatsApp | `SITE.whatsapp` (et les liens `wa.me` de `index.html`) |
 
 Les textes fixes (fondatrice, boutique, FAQ) sont dans `index.html`.

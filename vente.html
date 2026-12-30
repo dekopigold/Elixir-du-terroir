@@ -24,7 +24,7 @@
 <link rel="icon" type="image/png" href="img/favicon.png">
 <link rel="apple-touch-icon" href="img/favicon.png">
 <link rel="preload" href="fonts/raleway.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/style.css?v=35">
+<link rel="stylesheet" href="css/style.css?v=36">
 <link rel="stylesheet" href="css/vente.css?v=15">
 </head>
 <body class="page-vente">
@@ -50,9 +50,9 @@
 
 <header class="site-header">
   <div class="wrap header-inner">
-    <a class="logo" href="./" aria-label="Élixir du Terroir, aller au site">
-      <img src="img/logo-vert.png" alt="Élixir du Terroir" width="356" height="128">
-      <span class="logo-texte" aria-hidden="true"><strong>Herboristerie traditionnelle</strong>Zanguéra, Lomé</span>
+    <a class="logo" href="./">
+      <img src="img/logo-vert.webp" alt="Élixir du Terroir" width="356" height="128">
+      <span class="logo-texte"><strong>Herboristerie traditionnelle</strong>Zanguéra, Lomé</span>
     </a>
     <nav class="nav" id="nav" aria-label="Navigation principale">
       <a href="./">Accueil</a>
@@ -64,8 +64,8 @@
       <a href="#questions">Questions</a>
     </nav>
     <div class="header-actions">
-      <button class="btn-panier v-ouvrir-panier" type="button" aria-haspopup="dialog" aria-controls="panier" aria-label="Ouvrir le panier">
-        <svg aria-hidden="true"><use href="#i-panier"/></svg><span class="panier-badge" data-compte>0</span>
+      <button class="btn-panier v-ouvrir-panier" type="button" aria-haspopup="dialog" aria-controls="panier">
+        <span class="v-cache">Ouvrir le panier, nombre d'articles : </span><svg aria-hidden="true"><use href="#i-panier"/></svg><span class="panier-badge" data-compte>0</span>
       </button>
       <button class="nav-toggle" aria-expanded="false" aria-controls="nav" aria-label="Ouvrir le menu">
         <span></span><span></span><span></span>
@@ -101,7 +101,7 @@
         <input id="recherche-champ" type="search" placeholder="Rechercher un produit" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
         <button type="button" data-effacer aria-label="Effacer la recherche" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 7 10 10M17 7 7 17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
       </form>
-      <div class="recherche-etat"><p role="status" data-resultat></p><a class="btn-lien" data-demander target="_blank" rel="noopener" hidden>Demander sur WhatsApp</a></div>
+      <div class="recherche-etat"><p role="status" data-resultat></p><a class="btn-lien" data-demander href="https://wa.me/22896376439" target="_blank" rel="noopener" hidden>Demander sur WhatsApp</a></div>
       <h3 class="v-sous-titre" id="nos-produits">Nos produits</h3>
       <p class="v-sous-texte">Prix en francs CFA. Choisissez le grand ou le petit format quand il y en a deux.</p>
       <div class="p-grille" id="vente-produits"></div>
@@ -154,7 +154,7 @@
         </ul>
       </div>
       <div class="v-hero-visual">
-        <img src="img/fondatrice.jpg" alt="Les préparations Élixir du Terroir : Le Fruit du Désir, VIRILIS et Mélange Spécial" width="1080" height="1080">
+        <img src="img/fondatrice.webp" srcset="img/fondatrice-760.webp 760w, img/fondatrice.webp 1080w" sizes="(min-width: 560px) 520px, calc(100vw - 32px)" alt="Les préparations Élixir du Terroir : Le Fruit du Désir, VIRILIS et Mélange Spécial" width="1080" height="1080">
       </div>
     </div>
   </section>
@@ -347,7 +347,7 @@
   <div class="wrap footer-grid">
     <div>
       <a class="logo logo-clair" href="./">
-        <img src="img/logo-blanc.png" alt="Élixir du Terroir" width="356" height="128" loading="lazy">
+        <img src="img/logo-blanc.webp" alt="Élixir du Terroir" width="356" height="128" loading="lazy">
       </a>
       <p class="footer-slogan">L'essence pure de la tradition</p>
     </div>
@@ -376,14 +376,14 @@
 </footer>
 
 <!-- Barre de commande collée en bas, sur téléphone -->
-<div class="v-barre">
+<aside class="v-barre" aria-label="Contact WhatsApp">
   <a class="btn btn-wa btn-clignote" data-wa="Bonjour Élixir du Terroir, je viens de votre page de commande et j'aimerais commander." href="https://wa.me/22896376439" data-barre-wa>
     <svg aria-hidden="true"><use href="#i-wa"/></svg>Commander sur WhatsApp
   </a>
   <button class="btn btn-wa v-ouvrir-panier" type="button" aria-haspopup="dialog" aria-controls="panier" data-barre-panier hidden>
     <svg aria-hidden="true"><use href="#i-panier"/></svg>Voir mon panier · <span data-compte>0</span> article(s)
   </button>
-</div>
+</aside>
 
 <!-- Panier : construit par js/vente.js, gardé dans le navigateur du client -->
 <dialog class="v-panier" id="panier" aria-labelledby="panier-titre">
@@ -432,8 +432,8 @@
   <button class="btn-lien v-ouvrir-panier" type="button" aria-haspopup="dialog" aria-controls="panier">Voir le panier</button>
 </div>
 
-<script src="js/data.js?v=13"></script>
+<script src="js/data.js?v=14"></script>
 <script src="js/produits.js?v=2"></script>
-<script src="js/vente.js?v=15"></script>
+<script src="js/vente.js?v=16"></script>
 </body>
 </html>

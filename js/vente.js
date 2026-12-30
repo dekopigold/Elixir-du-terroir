@@ -74,7 +74,7 @@
   if (blocVideos && typeof PLANTES !== 'undefined') {
     blocVideos.innerHTML = [...PLANTES].sort((a, b) => b.vues - a.vues).slice(0, 4).map((v) => `
       <article class="v-video">
-        <button class="thumb" type="button" data-video="${v.id}" data-titre="${echapper(v.titre)}" aria-label="Voir la vidéo : ${echapper(v.titre)}">
+        <button class="thumb" type="button" data-video="${v.id}" data-titre="${echapper(v.titre)}" aria-label="Voir la vidéo : ${echapper(v.titre)}, ${formatVues(v.vues)} vues">
           <img src="img/videos/${v.id}.jpg" alt="" loading="lazy" decoding="async">
           <span class="thumb-play">${ICONE('i-play')}</span>
           <span class="thumb-vues">${ICONE('i-play')}${formatVues(v.vues)} vues</span>
