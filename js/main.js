@@ -71,7 +71,7 @@ document.getElementById('hero-bouteilles').innerHTML = [
 
 /* ── Vignette de vidéo : image de couverture TikTok enregistrée dans img/videos/<id>.jpg ── */
 const vignette = (id, titre, vues) => `
-  <button class="thumb" type="button" data-video="${id}" data-titre="${echapper(titre)}" aria-label="Voir la vidéo : ${echapper(titre)}">
+  <button class="thumb" type="button" data-video="${id}" data-titre="${echapper(titre)}" aria-label="Voir la vidéo : ${echapper(titre)}${vues ? `, ${formatVues(vues)} vues` : ''}">
     <img src="img/videos/${id}.jpg" alt="" loading="lazy" decoding="async">
     <span class="thumb-play">${ICONE('i-play')}</span>
     ${vues ? `<span class="thumb-vues">${ICONE('i-play')}${formatVues(vues)} vues</span>` : ''}

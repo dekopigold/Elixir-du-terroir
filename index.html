@@ -113,10 +113,10 @@
 
 <header class="site-header">
   <div class="wrap header-inner">
-    <a class="logo" href="#accueil" aria-label="Élixir du Terroir, retour en haut">
+    <a class="logo" href="#accueil">
       <!-- Logo détouré depuis un visuel TikTok ; à remplacer par le fichier original (SVG) -->
       <img src="img/logo-vert.webp" alt="Élixir du Terroir" width="356" height="128">
-      <span class="logo-texte" aria-hidden="true"><strong>Herboristerie traditionnelle</strong>Zanguéra, Lomé</span>
+      <span class="logo-texte"><strong>Herboristerie traditionnelle</strong>Zanguéra, Lomé</span>
     </a>
     <nav class="nav" id="nav" aria-label="Navigation principale">
       <div class="ap-deroule ap-deroule--plat">
@@ -136,7 +136,7 @@
     </nav>
     <div class="header-actions">
       <a class="btn btn-ghost btn-sm mobile-seul" href="vente.html">Commander</a>
-      <a class="btn-panier" href="vente.html#panier" aria-label="Voir le panier"><svg aria-hidden="true"><use href="#i-panier"/></svg><span class="panier-badge" data-compte>0</span></a>
+      <a class="btn-panier" href="vente.html#panier"><span class="v-cache">Voir le panier, nombre d'articles : </span><svg aria-hidden="true"><use href="#i-panier"/></svg><span class="panier-badge" data-compte>0</span></a>
       <button class="nav-toggle" aria-expanded="false" aria-controls="nav" aria-label="Ouvrir le menu">
         <span></span><span></span><span></span>
       </button>
@@ -235,7 +235,7 @@
         <input id="recherche-champ" type="search" placeholder="Rechercher un produit" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
         <button type="button" data-effacer aria-label="Effacer la recherche" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 7 10 10M17 7 7 17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
       </form>
-      <div class="recherche-etat"><p role="status" data-resultat></p><a class="btn-lien" data-demander target="_blank" rel="noopener" hidden>Demander sur WhatsApp</a></div>
+      <div class="recherche-etat"><p role="status" data-resultat></p><a class="btn-lien" data-demander href="https://wa.me/22896376439" target="_blank" rel="noopener" hidden>Demander sur WhatsApp</a></div>
       <h3 class="v-sous-titre" id="nos-produits">Nos produits</h3>
       <div class="p-grille" id="produits-liste"></div>
       <h3 class="v-sous-titre" id="nos-atikedi">Atikédi</h3>
@@ -455,9 +455,11 @@
   </div>
 </footer>
 
+<aside aria-label="Contact WhatsApp">
 <a class="wa-float" data-wa="Bonjour Élixir du Terroir, j'aimerais avoir des informations." href="https://wa.me/22896376439" aria-label="Écrire sur WhatsApp">
   <svg aria-hidden="true"><use href="#i-wa"/></svg>
 </a>
+</aside>
 
 <dialog class="video-modal" id="video-modal" aria-labelledby="video-titre">
   <div class="modal-head">
