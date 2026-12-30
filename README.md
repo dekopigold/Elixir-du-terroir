@@ -21,7 +21,7 @@ Presque tout se change dans **`js/data.js`**, sans toucher au reste :
 
 | Pour… | Modifier |
 |---|---|
-| Ajouter ou changer un produit, un prix | `PRODUITS` (`prix` : un nombre, ex. `10000` ; `options` pour plusieurs formats ; `atikedi: true` pour les atikédi, `kit: true` pour les traitements et kits) |
+| Ajouter ou changer un produit, un prix | `PRODUITS` (`prix` : un nombre, ex. `10000` ; `options` pour plusieurs formats ; `mots` pour la barre de recherche ; `atikedi: true` pour les atikédi, `kit: true` pour les traitements et kits) |
 | Ajouter une fiche plante | `PLANTES` : l'`id` est la fin de l'URL de la vidéo TikTok ; enregistrer sa miniature dans `img/videos/<id>.jpg` |
 | Ajouter un épisode « À la source » | `EPISODES` |
 | Changer les visuels « Sur nos réseaux » | `RESEAUX` (image dans `img/reseaux/`, lien vers la publication) |

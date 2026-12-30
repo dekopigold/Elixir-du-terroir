@@ -61,6 +61,7 @@
   remplir('vente-produits', (p) => !p.kit && !p.atikedi);
   remplir('vente-atikedi', (p) => p.atikedi);
   remplir('vente-kits', (p) => p.kit);
+  activerRecherche();
   const blocs = [...document.querySelectorAll('[data-produit]')];
   const cleDuBloc = (bloc) => {
     const choisi = bloc.querySelector('.v-formats input:checked');

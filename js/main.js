@@ -97,6 +97,7 @@ function reglerCarte(carte) {
   carte.querySelector('[data-commander]').href = `vente.html?ajouter=${cleProduit(p, o)}`;
 }
 document.querySelectorAll('.p-mini').forEach(reglerCarte);
+activerRecherche();
 document.addEventListener('change', (e) => { const c = e.target.closest('.p-mini'); if (c) reglerCarte(c); });
 
 /* ── Plantes & astuces ── */
