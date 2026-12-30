@@ -90,12 +90,12 @@ const PRODUITS = [
   { nom: 'Miel', image: null, prix: 3000 },
   { nom: 'Suppo pour la hanche', mots: 'suppositoire', image: null, prix: 5000 },
   { nom: 'Ovule pour les femmes', image: null, prix: 3000 },
-  /* Atikédi (Pierre, 29/12/2026) : prix différents selon la carafe, pas encore donnés. Écrire le montant dans « prix » dès qu'il est connu.
+  /* Atikédi (Pierre, 29/12/2026) : prix différents selon le modèle. Bocal à anse : 25 000 F avec l'alcool (Pierre, 30/12/2026) ; les autres pas encore donnés. Écrire le montant dans « prix » dès qu'il est connu.
      Photos : publication TikTok 7719198978327203080. */
   { atikedi: true, nom: 'Atikédi, carafe haute', image: 'img/produits/atikedi-carafe-haute.jpg', prix: null, note: 'Carafe en verre, bouchon en liège.' },
   { atikedi: true, nom: 'Atikédi, carafe ronde', image: 'img/produits/atikedi-carafe-ronde.jpg', prix: null, note: 'Carafe en verre, bouchon en liège.' },
   { atikedi: true, nom: 'Atikédi, bocal strié', image: 'img/produits/atikedi-bocal-strie.jpg', prix: null, note: 'Bocal en verre avec robinet.' },
-  { atikedi: true, nom: 'Atikédi, bocal à anse', image: 'img/produits/atikedi-bocal-anse.jpg', prix: null, note: 'Bocal en verre avec anse et robinet.' },
+  { atikedi: true, nom: 'Atikédi, bocal à anse', format: 'avec alcool', image: 'img/produits/atikedi-bocal-anse.jpg', prix: 25000, note: "Bocal en verre avec anse et robinet. Contient de l'alcool." },
   /* Affiche « Traitements & kits » (29/12/2026). « aPartir » : le prix affiché est un minimum. */
   { nom: "Érection molle", kit: true, image: null, prix: 15000, aPartir: true },
   { nom: "Traitement complet de la faiblesse sexuelle", kit: true, image: null, prix: 30000, aPartir: true },
