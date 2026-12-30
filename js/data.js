@@ -24,6 +24,7 @@ const SITE = {
    « image: null » : l'emplacement affiche « Photo à venir ».
    « prix » : nombre en FCFA (null = « Prix sur WhatsApp »). « options » : plusieurs formats, chacun avec son prix.
    « atikedi » : true range le produit dans la rubrique « Atikédi ».
+   « mots » : autres mots que le client peut taper dans la barre de recherche.
    « kit » : true range le produit dans « Traitements et kits ». Le nom sert à garder le panier du client : ne pas le changer sans raison. */
 const PRODUITS = [
   {
@@ -87,7 +88,7 @@ const PRODUITS = [
   { nom: 'Sinusite', image: null, prix: 2500 },
   { nom: 'Poudre de moringa', image: null, prix: 2000 },
   { nom: 'Miel', image: null, prix: 3000 },
-  { nom: 'Suppo pour la hanche', image: null, prix: 5000 },
+  { nom: 'Suppo pour la hanche', mots: 'suppositoire', image: null, prix: 5000 },
   { nom: 'Ovule pour les femmes', image: null, prix: 3000 },
   /* Atikédi (Pierre, 29/12/2026) : prix différents selon la carafe, pas encore donnés. Écrire le montant dans « prix » dès qu'il est connu.
      Photos : publication TikTok 7719198978327203080. */
@@ -99,7 +100,7 @@ const PRODUITS = [
   { nom: "Érection molle", kit: true, image: null, prix: 15000, aPartir: true },
   { nom: "Traitement complet de la faiblesse sexuelle", kit: true, image: null, prix: 30000, aPartir: true },
   { nom: "Traitement pour les femmes", kit: true, image: null, prix: 8000, aPartir: true },
-  { nom: "Kit de grossesse", kit: true, image: null, prix: 28000, note: "Demandez l'avis de votre médecin ou de votre sage-femme avant toute prise." },
+  { nom: "Kit de grossesse", mots: "femme enceinte bébé", kit: true, image: null, prix: 28000, note: "Demandez l'avis de votre médecin ou de votre sage-femme avant toute prise." },
   { nom: "Kit contre l'infection urinaire chez l'homme", kit: true, image: null, prix: 10000, aPartir: true, note: "Fièvre, douleurs ou sang : consultez un médecin sans attendre." },
   { nom: "Kit contre l'infection urinaire chez la femme", kit: true, image: null, prix: 13000, note: "Fièvre, douleurs ou grossesse : consultez un médecin sans attendre." },
   { nom: "Éjaculation précoce", kit: true, image: null, options: [{ id: 'P', nom: 'Petite boîte', prix: 10000 }, { id: 'G', nom: 'Grande boîte', prix: 15000 }] },

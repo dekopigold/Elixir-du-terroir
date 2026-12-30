@@ -26,7 +26,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=33">
+<link rel="stylesheet" href="css/style.css?v=34">
 <link rel="stylesheet" href="css/vente.css?v=15">
 </head>
 <body class="page-vente">
@@ -97,6 +97,13 @@
         <li><svg aria-hidden="true"><use href="#i-wallet"/></svg>Yas, Flooz ou espèces</li>
         <li><svg aria-hidden="true"><use href="#i-truck"/></svg>Livraison partout</li>
       </ul>
+      <form class="recherche" id="recherche" role="search">
+        <label class="v-cache" for="recherche-champ">Rechercher un produit</label>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m16 16 4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        <input id="recherche-champ" type="search" placeholder="Rechercher un produit" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
+        <button type="button" data-effacer aria-label="Effacer la recherche" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 7 10 10M17 7 7 17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+      </form>
+      <div class="recherche-etat"><p role="status" data-resultat></p><a class="btn-lien" data-demander target="_blank" rel="noopener" hidden>Demander sur WhatsApp</a></div>
       <h3 class="v-sous-titre" id="nos-produits">Nos produits</h3>
       <p class="v-sous-texte">Prix en francs CFA. Choisissez le grand ou le petit format quand il y en a deux.</p>
       <div class="p-grille" id="vente-produits"></div>
@@ -419,8 +426,8 @@
   <button class="btn-lien v-ouvrir-panier" type="button" aria-haspopup="dialog" aria-controls="panier">Voir le panier</button>
 </div>
 
-<script src="js/data.js?v=11"></script>
-<script src="js/produits.js?v=1"></script>
-<script src="js/vente.js?v=14"></script>
+<script src="js/data.js?v=12"></script>
+<script src="js/produits.js?v=2"></script>
+<script src="js/vente.js?v=15"></script>
 </body>
 </html>

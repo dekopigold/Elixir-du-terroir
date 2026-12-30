@@ -763,3 +763,17 @@ section { padding: 72px 0; }
 .map-ph .btn-ghost { border-color: rgba(253, 250, 244, .55); color: var(--blanc); }
 .map-ph .btn-ghost svg { width: 20px; height: 20px; margin: 0; color: inherit; }
 .map-ph .btn-ghost:hover { background: var(--blanc); border-color: var(--blanc); color: var(--vert); }
+
+/* ── Barre de recherche des produits (accueil et page de vente) ── */
+.recherche { position: relative; max-width: 640px; margin-top: 32px; }
+.recherche > svg { position: absolute; left: 16px; top: 50%; width: 22px; height: 22px; margin-top: -11px; color: var(--vert); pointer-events: none; }
+.recherche input { display: block; width: 100%; height: 52px; padding: 0 52px 0 48px; border: 1.5px solid rgba(31, 74, 67, .4); border-radius: var(--rayon-ctrl); background: var(--blanc); font: 400 1rem var(--sans); color: var(--texte); -webkit-appearance: none; appearance: none; }
+.recherche input::placeholder { color: var(--doux); opacity: 1; }
+.recherche input:focus { outline: 3px solid var(--feuille); outline-offset: 2px; border-color: var(--vert); }
+.recherche input::-webkit-search-cancel-button { display: none; }
+.recherche button { position: absolute; right: 4px; top: 4px; width: 44px; height: 44px; border: 0; border-radius: 10px; background: none; padding: 11px; color: var(--vert); cursor: pointer; }
+.recherche button[hidden], .recherche-etat [hidden], .p-grille[hidden], .p-mini[hidden] { display: none; }
+.recherche-etat { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 16px; margin-top: 8px; color: var(--doux); }
+.recherche ~ .v-sous-titre#nos-produits { margin-top: 32px; }
+/* Menu du téléphone : « Produits » y est déjà, on n'ajoute que Atikédi et les kits */
+html:not(.ap-bureau) .ap-deroule--plat .ap-deroule-menu li.menu-bureau { display: none; }
